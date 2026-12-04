@@ -15,9 +15,18 @@
  * understated length is what an E-E-A-T crawler ideally wants.
  * Open: Should this page eventually list external reviews of the
  * spec (reviews/ dir) as third-party signals?
+ *
+ * Review: Kev + claude-fable-5.2, 2026-12-04
+ * worksFor now uses the shared Round Tower node from lib/schema.mjs. The
+ * copy here used "#org" and "Round-Tower", which round-tower.ie does not
+ * use for itself. The Person's sameAs also listed round-tower.ie and the
+ * studio's GitHub org; those are the studio's, and worksFor already makes
+ * the link, so only the personal GitHub profile stays. Confidence
+ * unchanged at 0.85.
  */
 
 import ArtLayout from '../layouts/ArtLayout.astro';
+import { roundTower } from '../lib/schema.mjs';
 
 const canonical = "https://murphysig.dev/about/";
 
@@ -35,11 +44,9 @@ const schemaJson = {
         "alternateName": "Kev Murphy",
         "url": canonical,
         "description": "Software developer and creator of MurphySig, a human-readable provenance convention for human-AI collaborative work.",
-        "worksFor": { "@type": "Organization", "@id": "https://round-tower.ie/#org", "name": "Round-Tower", "url": "https://round-tower.ie" },
+        "worksFor": roundTower(),
         "sameAs": [
-            "https://round-tower.ie",
-            "https://github.com/kpmmmurphy",
-            "https://github.com/Round-Tower"
+            "https://github.com/kpmmmurphy"
         ],
         "knowsAbout": [
             "Human-AI collaboration",
