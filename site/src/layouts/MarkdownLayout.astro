@@ -32,16 +32,23 @@
  * fabrication-only), and two variableMeasured rows added for the write-side
  * run (null on quality, 68% vs 45% confession). Values copied from the
  * archived run, not the page prose. Confidence unchanged at 0.85.
+ *
+ * 2026-12-04 (Kev + claude-fable-5.2): The Round Tower node now comes from
+ * lib/schema.mjs. The copy here used the @id "#org" and the name
+ * "Round-Tower"; round-tower.ie declares "#organisation" and "Round Tower",
+ * so every publisher reference on the site pointed at a studio that exists
+ * nowhere else. Confidence unchanged at 0.85.
  */
 
 import ArtLayout from './ArtLayout.astro';
+import { ROUND_TOWER_ID, roundTower } from '../lib/schema.mjs';
 
 const { frontmatter } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const canonical = `https://murphysig.dev${Astro.url.pathname}`;
 
 const KEVIN = { "@type": "Person", "@id": "https://murphysig.dev/#kevin", "name": "Kevin Murphy", "url": "https://murphysig.dev/about/" };
-const ROUND_TOWER = { "@type": "Organization", "@id": "https://round-tower.ie/#org", "name": "Round-Tower", "url": "https://round-tower.ie" };
+const ROUND_TOWER = roundTower();
 
 let schemaJson;
 if (path === '/spec') {
@@ -56,7 +63,7 @@ if (path === '/spec') {
                 "url": canonical,
                 "inLanguage": "en",
                 "author": { "@id": "https://murphysig.dev/#kevin" },
-                "publisher": { "@id": "https://round-tower.ie/#org" },
+                "publisher": { "@id": ROUND_TOWER_ID },
                 "proficiencyLevel": "Expert",
                 "dependencies": "Code comments, version control",
                 "datePublished": frontmatter.date,
