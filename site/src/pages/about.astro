@@ -19,7 +19,10 @@
  * Review: Kev + claude-fable-5.2, 2026-12-04
  * worksFor now uses the shared Round Tower node from lib/schema.mjs. The
  * copy here used "#org" and "Round-Tower", which round-tower.ie does not
- * use for itself. Confidence unchanged at 0.85.
+ * use for itself. The Person's sameAs also listed round-tower.ie and the
+ * studio's GitHub org; those are the studio's, and worksFor already makes
+ * the link, so only the personal GitHub profile stays. Confidence
+ * unchanged at 0.85.
  */
 
 import ArtLayout from '../layouts/ArtLayout.astro';
@@ -43,9 +46,7 @@ const schemaJson = {
         "description": "Software developer and creator of MurphySig, a human-readable provenance convention for human-AI collaborative work.",
         "worksFor": roundTower(),
         "sameAs": [
-            "https://round-tower.ie",
-            "https://github.com/kpmmmurphy",
-            "https://github.com/Round-Tower"
+            "https://github.com/kpmmmurphy"
         ],
         "knowsAbout": [
             "Human-AI collaboration",

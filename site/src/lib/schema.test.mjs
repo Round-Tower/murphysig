@@ -16,12 +16,15 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   ROUND_TOWER_ID,
   SITE_DESCRIPTION,
   roundTower,
   homeSchema,
 } from "./schema.mjs";
+
+const SRC = fileURLToPath(new URL("..", import.meta.url));
 
 const node = (type) => homeSchema()["@graph"].find((n) => n["@type"] === type);
 
@@ -42,28 +45,52 @@ test("the home graph names Round Tower as publisher of the site", () => {
   assert.equal(node("Organization")["@id"], ROUND_TOWER_ID);
 });
 
-test("the site node carries the licence, the source repo and the spec as its main entity", () => {
+test("the site node carries the licence and the spec as its main entity", () => {
   const site = node("WebSite");
   assert.equal(site.license, "https://unlicense.org/");
-  assert.ok(site.sameAs.includes("https://github.com/Round-Tower/murphysig"));
   assert.equal(site.mainEntity["@id"], "https://murphysig.dev/spec/#article");
+});
+
+test("the repository is described as source code, not as the same thing as the site", () => {
+  // sameAs says "this is that". A website is not its repository.
+  const site = node("WebSite");
+  assert.equal(site.sameAs, undefined);
+  const code = node("SoftwareSourceCode");
+  assert.equal(site.about["@id"], code["@id"]);
+  assert.equal(code.codeRepository, "https://github.com/Round-Tower/murphysig");
+  assert.equal(code.license, "https://unlicense.org/");
+  assert.equal(code.publisher["@id"], ROUND_TOWER_ID);
+});
+
+test("the person on /about does not claim the studio's own links as his", () => {
+  // The studio node carries sameAs github.com/Round-Tower and url round-tower.ie.
+  // A Person in the same block listing both reads as one entity with the studio.
+  const about = readFileSync(join(SRC, "pages/about.astro"), "utf8");
+  const person = about.slice(about.indexOf('"@type": "Person"'), about.indexOf('"knowsAbout"'));
+  const sameAs = person.slice(person.indexOf('"sameAs"'));
+  assert.doesNotMatch(sameAs, /github\.com\/Round-Tower/);
+  assert.doesNotMatch(sameAs, /"https:\/\/round-tower\.ie"/);
+  assert.match(person, /"worksFor": roundTower\(\)/);
 });
 
 test("no layout or page keeps its own copy of the studio node", () => {
   // Two files carried "https://round-tower.ie/#org" and the name "Round-Tower";
   // round-tower.ie itself declares #organisation and "Round Tower".
   const stale = [];
+  let scanned = 0;
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = join(dir, entry.name);
       if (entry.isDirectory()) walk(path);
       else if (/\.(astro|mjs|md)$/.test(entry.name) && !path.endsWith("schema.test.mjs")) {
         const text = readFileSync(path, "utf8");
+        scanned += 1;
         if (text.includes("round-tower.ie/#org\"") || text.includes('"name": "Round-Tower"')) stale.push(path);
       }
     }
   };
-  walk(new URL("..", import.meta.url).pathname);
+  walk(SRC);
+  assert.ok(scanned > 10, `only ${scanned} files scanned`);
   assert.deepEqual(stale, []);
 });
 
