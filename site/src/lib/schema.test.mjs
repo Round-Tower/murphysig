@@ -37,7 +37,7 @@ test("the studio is named plainly and joined to its GitHub org", () => {
   const org = roundTower();
   assert.equal(org.name, "Round Tower");
   assert.equal(org.url, "https://round-tower.ie");
-  assert.ok(org.sameAs.includes("https://github.com/Round-Tower"));
+  assert.deepEqual(org.sameAs, ["https://github.com/Round-Tower"]);
 });
 
 test("the home graph names Round Tower as publisher of the site", () => {
