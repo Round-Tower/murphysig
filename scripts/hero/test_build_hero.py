@@ -169,16 +169,15 @@ def test_every_chip_is_a_readme_claim():
     assert "no tooling required" in readme
     assert "in the language you already write in" in readme      # "a comment block, any language"
     assert "spec-v0.4" in readme                                   # the spec badge
-    assert "11% → 0% fabrication" in README                        # the benchmark table's Claude row
+    assert "what the model didn't check" in readme                 # "says what wasn't checked"
     assert "license-unlicense" in readme
     assert (REPO / "LICENSE").read_text().startswith("This is free and unencumbered software")
 
 
-def test_the_benchmark_chip_is_qualified():
-    """The README retired an unqualified percentage headline; the banner never brings one back."""
-    fabrication = [c for c in hero.CHIPS if "%" in c]
-    assert fabrication and all("(Claude)" in c for c in fabrication)
-    assert "100% → 0%" not in svg()
+def test_the_banner_carries_no_benchmark_percentage():
+    """The README retired two fabrication headlines; the banner never brings one back."""
+    assert not [c for c in hero.CHIPS if "%" in c]
+    assert "11%" not in "".join(hero.CHIPS) and "Fabrication" not in svg()
 
 
 def test_the_committed_svg_carries_every_line_the_generator_writes():

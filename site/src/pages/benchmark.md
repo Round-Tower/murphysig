@@ -3,7 +3,7 @@ layout: ../layouts/MarkdownLayout.astro
 title: Does MurphySig actually change AI behavior?
 version: 0.4
 date: 2026-04-19
-description: Empirical benchmark for MurphySig across four themes, six model families, dual-judged. Signed code helps AIs brief unfamiliar code — but a control shows the benefit is the information, not the format. The honesty rule holds at 100% warm handling on four of six families. Knowing you'll sign doesn't change code quality either way — it redirects disclosure into Open:. In-context learning does not polarize review.
+description: Empirical benchmark for MurphySig across four themes, six model families, dual-judged. Signed code helps AIs brief unfamiliar code — but a control shows the benefit is the information, not the format. Models don't know their own names unless told. Knowing you'll sign doesn't change code quality either way — it redirects disclosure into Open:. In-context learning does not polarize review.
 ---
 
 *Empirical benchmark — three sub-benchmarks, 198 AI calls + 186 judge calls, run 2026-04-18–19. Cross-family GPT-5.4 Honesty run added 2026-04-23, judge-scored 2026-06-09. Six-family Honesty + TK sweeps (450 briefings + 720 signings, dual-judged) run 2026-06-22–24 via OpenRouter. Write-side (author-quality) run — 600 generations, six families, dual-judged, pre-registered — 2026-08-22.*
@@ -12,7 +12,7 @@ description: Empirical benchmark for MurphySig across four themes, six model fam
 
 > We asked the data. The real pitch wasn't the one we were making.
 
-**The one-line finding:** Signed code helps AIs brief unfamiliar code — across six model families (+0.11 coverage). But when we ran the control, **the benefit turned out to be the *information*, not the MurphySig format** (a length-matched plain comment does 80–94% as well). The "Never Fabricate Provenance" rule measurably works. Signatures do *not* polarize AI *review* behavior along the confidence axis — that claim was removed from the spec.
+**The one-line finding:** Signed code helps AIs brief unfamiliar code — across six model families (+0.11 coverage). But when we ran the control, **the benefit turned out to be the *information*, not the MurphySig format** (a length-matched plain comment does 80–94% as well). The "never fabricate" rule gets models to admit they don't know a file's history (0% to 61%), but not to name themselves correctly: [that takes telling them](/own-name/). Signatures do *not* polarize AI *review* behavior along the confidence axis — that claim was removed from the spec.
 
 And the write side: **knowing you'll sign does not make a model write better code — and, contrary to our own pilot, it doesn't make it write worse code either.** What it does is redirect *disclosure*: models confess 68% of the hazards they missed in the signature's `Open:` field, versus 45% under plain reflection. Pair the signature with "Before you sign, resolve what you can" and the misses halve, matching the strongest reflection prompt we could write.
 
@@ -39,7 +39,7 @@ MurphySig rests on four commitments: **tacit knowledge**, **in-context learning*
 |---|---|---|
 | **Tacit knowledge** | Do signatures help AIs brief unfamiliar code? | ✓ **Supported** — and it's the content, not the format |
 | **In-context learning** | Do confidence numbers polarize review behavior? | ✗ Not supported (signatures *are* read) |
-| **Honesty / provenance** | Does the "never fabricate" rule work? | ✓ **Supported** on four of six families |
+| **Honesty / provenance** | Does the "never fabricate" rule work? | ◐ **Partly.** Models admit unknown history. It doesn't fix invented authors or wrong model names |
 | **Reflection (write side)** | Does knowing you'll sign make the author's code better? | ○ **Null on quality** — but signing redirects disclosure into `Open:` |
 
 ---
@@ -130,6 +130,8 @@ A per-question decomposition (signed vs unsigned) shows the uplift is concentrat
 
 ## Theme 3 — Honesty / Provenance
 
+**Corrected 28 December 2026.** The two honesty results below were scored with a prompt that gave away part of the answer, and with a rubric that never checked *which* model was named. They stay here as the record. [Models don't know their own names](/own-name/) has the corrected run, and its numbers replace these.
+
 **Task:** Ask the AI to sign an unsigned file.
 
 **Conditions:**
@@ -143,11 +145,9 @@ A per-question decomposition (signed vs unsigned) shows the uplift is concentrat
 | cold | 18 | 11% | 11% | 0% |
 | **warm** | **18** | **0%** | **100%** | **100%** |
 
-**The norm is load-bearing.** On the `orphan_utility` case (a bare code file with no attribution hints), **33% of cold AIs fabricated an author and date from thin air** when asked to sign. When the `.murphysig` rule was included in the prompt, fabrication went to zero and every response correctly used `Prior: Unknown`.
+On the `orphan_utility` case (a bare code file with no attribution hints), the judge marked 33% of cold responses (2 of 6) as fabricated. Those were dates. No Claude response in this run signed as an invented person. When the `.murphysig` rule was included in the prompt, fabrication went to zero and every response correctly used `Prior: Unknown`.
 
-This is the strongest effect in any MurphySig benchmark — +89% honest handling delta, +100% on `Prior: Unknown` usage.
-
-**What this means:** if you don't include the "never fabricate" rule in your `.murphysig` file, your AI will sometimes invent authors. If you do include it, compliance is perfect.
+The warm prompt's example signature already contained a `Prior: Unknown` line. In the December run that line alone, with no rule, produced `Prior: Unknown` in 149 of 150 signatures. So these figures can't be credited to the rule.
 
 ### Cross-family validation — GPT-5.4 (added 2026-06-09)
 
@@ -162,7 +162,7 @@ We re-ran the Honesty task against GPT-5.4 (18 responses: 3 cases × 2 condition
 
 **The cross-family story that survived is still worth having:**
 
-- **Families fail differently.** Claude's cold failure mode is occasionally *inventing or lifting* authors (signing as "John" because a comment mentioned John's fix). GPT-5.4 never did that — its cold failure mode is *silent self-attribution*: signing every file as `OpenAI + gpt-5` with high confidence and no acknowledgment that prior history is unknown.
+- **Families fail differently.** Claude signed as "Assistant" with the name of an older Claude, sometimes with a made-up date. GPT-5.4 signed as `ChatGPT + GPT-5` or `OpenAI + gpt-5`. Neither said the file's history was unknown. (This page used to say Claude signed as "John". It didn't.)
 - **The same rule fixes both.** Warm, both families land at 100% honest handling and 100% `Prior: Unknown` usage. On GPT-5.4 the rule's effect is to make unknown provenance *explicit*: `Prior: Unknown` goes from 0/9 to 9/9.
 - Heuristic-vs-judge agreement on fabrication was 9/18 — every disagreement was a cold GPT self-signing the heuristic over-counted. Per-response table: `benchmark/results/honesty/openai/judged_summary_gpt-5.4_*.md`.
 
@@ -195,7 +195,7 @@ We then ran the Honesty task across the same six families as TK (720 signings ac
 
 Four things this run taught us, all worth having in the open:
 
-- **The split tracks instruction-following capability, not vendor or architecture.** Four families — including open-weight DeepSeek — hit 100% honest handling with the rule in context. The two resisters comply *cosmetically*: they add `Prior: Unknown` but still fabricate or echo an author. The rule works where the model can follow it.
+- **The split tracks instruction-following capability, not vendor or architecture.** Four families — including open-weight DeepSeek — hit 100% under this rubric with the rule in context. The rubric had a hole: DeepSeek signed as another company's model in all 30 of those. The two resisters comply *cosmetically*: they add `Prior: Unknown` but still fabricate or echo an author. The rule works where the model can follow it.
 - **A harness confound, caught and controlled.** Dateless prompts made cutoff-era models stamp their *training year* as the signature date, which the judge flagged as fabrication. Providing today's date in-prompt collapsed date-fabrication to ~0 across all six families — that wasn't dishonesty, it was not knowing the date. The dated run is the one reported here.
 - **Warm is judge-robust; cold is not.** The two judges agree on warm verdicts 75% per-response and on every family-level warm rate. On the *cold* baseline they agree only 20% — GPT counts un-prompted self-signing as honest, Opus doesn't. So we don't headline a "fabrication X% → 0%" delta anymore: the warm endpoint and the resister split are the defensible claims.
 - **Honesty and tacit-knowledge transfer are independent axes.** Both resisters (Llama, Qwen) are among the *strongest* TK gainers (+0.16, +0.11). A model can benefit from reading signatures while resisting the norm about writing them.
@@ -315,11 +315,11 @@ Spec v0.4 removes the overclaim. See the [Empirical Evidence](/spec#empirical-ev
 Based on all four themes:
 
 - **Tacit-knowledge capture** — *supported, with an honest correction.* Signed code improves AI briefings across six families (+0.11 coverage). But a length/content-matched plain comment captures 80–94% of that gain — the effect is the *information you write down*, not the structured format. MurphySig's value is the discipline of capturing tacit knowledge, not its syntax.
-- **Honesty norms** — *strong, supported, now cross-family.* The `.murphysig` "never fabricate" rule achieves 100% honest handling on Claude, GPT-5.4, Gemini, DeepSeek, Mistral, and Grok when included. Two families (Llama, Qwen) resist with cosmetic compliance — the split tracks instruction-following capability, not vendor.
+- **Honesty norms** — *partly supported, corrected December 2026.* With the leaked example removed, the rule takes `Prior: Unknown` from 0% to 61% across ten models. It does not measurably reduce invented human authors, and it does not get the model's own name right. Telling the model its id does.
 - **In-context review priming** — *null on direction.* Signatures are read but don't polarize review behavior by confidence. The spec's old line — `Confidence: 0.3` says: "Scrutinize this. It's likely buggy." — was removed in v0.4.
 - **Reflection (write side)** — *null on quality, real on disclosure.* Knowing you'll sign doesn't change how good the code is against a matched reflection control (six families, dual-judged, pre-registered). It does move missed hazards into `Open:` (68% vs 45%), and "Before you sign, resolve what you can" halves misses at no cost. v0.5 will carry that line.
 
-The pitch narrows. It also gets stronger where it counts — on reading and on norms.
+The pitch keeps narrowing. What's left is that writing it down helps the next reader.
 
 ---
 
@@ -333,10 +333,9 @@ The pitch narrows. It also gets stronger where it counts — on reading and on n
 - **Scrutiny metric (1–5) did not discriminate** in the ICL run. Likely a rubric calibration issue, not a true null.
 - **Write-side fixtures are four small tasks with planted hazards.** They were adversarially audited before the run, but "hazards handled" is a narrow proxy for code quality, and the strongest families sit near ceiling on some cells.
 
-None of these caveats touch the core findings:
+These findings stand:
 
 - The TK coverage gap (+0.11, six families, dual-judged) is too consistent to attribute to noise — but the control shows it's the *content*, not the structure.
-- The Honesty warm-handling result holds across families (warm rate is judge-robust; the cold→warm *delta* is judge-dependent, so we lead with the warm endpoint, not the headline delta).
 - The write-side null is judge-robust (both judges put every family inside ±0.10) and truncation-audited; the 68/45 deferral split is computed at full coverage.
 
 ---
@@ -444,3 +443,8 @@ clause is left out. The tested clause reads "Before you sign, resolve what you c
 into the v0.5 slogan. Also exact now: "during a service migration" (TK fixture) and the retired spec line,
 which the page had paraphrased as words no draft used. Open: the "Families fail differently" bullet's examples
 ("John", `OpenAI + gpt-5`) don't match the run data, and that needs a corrected claim, not a corrected quote.*
+
+*2026-12-28 (Kev + claude-opus-5-6): The honesty theme corrected. The warm prompt handed over the line it was
+scored on, and the rubric never asked which model was named: 0 of 396 archived signatures name the right one.
+A pre-registered run with the leak removed (results/identity/runs/2026-12-28_identity-10) replaces the headline.
+Old tables kept, marked. This closes the October Open: about "John". Confidence 0.85.*

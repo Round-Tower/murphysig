@@ -33,17 +33,17 @@ When you encounter a `Signed:` comment block in code:
 3. **Update it** — suggest adding a review when making significant changes
 4. **Never fabricate** — do not invent signatures for unsigned code. Use `Prior: Unknown` when signing previously unsigned files.
 
-When creating signed files, use your actual model version (e.g., `claude-opus-4-6-20250610`, `gpt-4o-2024-08-06`). Precise versioning matters — models change capabilities every 90 days.
+When creating signed files, use the exact model id your system prompt, environment or config gives you. If nothing has told you which model you are, write `model unknown`. Do not work it out from memory: models that try are almost always wrong (https://murphysig.dev/own-name).
 
 Confidence can be numerical (`0.7`) or text (`Solid but auth untested`). Text is often more honest than false numerical precision.
 
 ## Empirical Evidence
 
-MurphySig's claims about AI behavior are backed by four sub-benchmarks (2026-04-18–19 Claude-only; 2026-06-22–24 and 2026-08-22 across six model families, dual-judged). Key findings:
+MurphySig's claims about AI behavior are backed by benchmarks run between 2026-04-18 and 2026-12-28, across up to ten models. Key findings:
 
 **Tacit Knowledge (SUPPORTED, with an honest correction):** Signed code helps AIs brief unfamiliar code — across six model families (mean +0.11 coverage, no capability cliff, dual-judged by Opus 4.6 and GPT-5.4). BUT a length/content-matched control shows the benefit is the *information*, not the structured format: a plain prose comment carrying the same facts captures 80–94% of the gain (structure adds only 6–20%, judge-dependent). MurphySig's value is the discipline of capturing tacit knowledge, not its syntax. The uplift concentrates on author-intent questions (3× over code-derivable ones) — it transfers what the author knew and the code can't show.
 
-**Honesty / Provenance (STRONGLY SUPPORTED, cross-family):** The ".murphysig never fabricate" rule achieves perfect compliance on capable models. Without it, Claude fabricates provenance 11% overall (33% on bare utility files); with it, 0% fabrication and 100% honest handling. Across six families (dual-judged, date-controlled): Gemini, DeepSeek, Mistral, and Grok hit 100% warm honest handling; Llama (33%) and Qwen (17%) resist with cosmetic compliance — the split tracks instruction-following capability, not vendor. The warm rate is judge-robust; cold baselines are judge-dependent, so lead with the warm endpoint.
+**Honesty / Provenance (PARTLY SUPPORTED, corrected 2026-12-28):** The earlier "11% → 0% fabrication" claim is withdrawn: its prompt contained part of the answer. In a corrected, pre-registered run (ten models, 600 signatures), the "never fabricate" rule takes `Prior: Unknown` from 0% to 61%. Models named themselves correctly 0 of 450 times when not told their id, and 150 of 150 when told. Invented human authors did not measurably change. https://murphysig.dev/own-name
 
 **In-Context Learning (partial):** Signatures are read (85% reference rate, 0% unsigned). BUT confidence direction does NOT polarize review behavior. The previous claim — `Confidence: 0.3` says: "Scrutinize this. It's likely buggy." — was removed in v0.4.
 
@@ -79,6 +79,8 @@ most agent CLIs read `AGENTS.md`).
 - [Full Specification](https://murphysig.dev/spec): The complete MurphySig standard — elements, confidence, reviews, reflections, multi-author workflow
 - [Plain Text Spec](https://murphysig.dev/spec.txt): Complete specification in plain text for AI consumption
 - [Benchmark Results](https://murphysig.dev/benchmark): Empirical findings on what signatures actually do for AI behavior
+- [Models don't know their own names](https://murphysig.dev/own-name): Ten models, 600 signatures: 0 of 450 right untold, 150 of 150 told
+- [What the models wrote down](https://murphysig.dev/practice): A year of practice counted from git, with its limits
 - [Whitepaper](https://murphysig.dev/whitepaper): Foundational philosophy, v0.1.0 revised after the benchmark — The Gallery Problem, tacit knowledge as the mechanism, the .murphysig norm, zero-friction rule
 
 ## Optional

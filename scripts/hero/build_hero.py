@@ -70,8 +70,8 @@ TITLE = "MurphySig"
 TAGLINE = "Sign your work."
 # Each claim is the README's own (badges, "What it is", the benchmark table), qualified
 # where the README qualifies it: the Claude row is cold→warm on one family; the README
-# retired an unqualified "100% → 0%" headline, so no bare percentage appears here.
-CHIPS = ["No tooling required", "A comment block, any language", "Spec v0.4", "Fabrication 11% → 0% (Claude)", "Unlicense"]
+# retired both fabrication headlines (100% → 0%, then 11% → 0%), so no percentage appears here.
+CHIPS = ["No tooling required", "A comment block, any language", "Spec v0.4", "Says what wasn't checked", "Unlicense"]
 
 # The card quotes a real MurphySig, verbatim: the banner for a provenance convention
 # must not fabricate provenance. Its signature (dated 2026-02-16) asks to be validated;
@@ -336,7 +336,7 @@ def build() -> str:
             f"behaviour change. A confidence meter fills to {first} and drops to {final_said}. "
             f"The signature, its # markers dropped: {said} "
             f"Beside it: MurphySig. Sign your work. No tooling required; a comment block, any language; spec v0.4; "
-            f"fabrication 11% to 0% on Claude in the benchmark; Unlicense.")
+            f"says what wasn't checked; Unlicense.")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">MurphySig — sign your work</title>

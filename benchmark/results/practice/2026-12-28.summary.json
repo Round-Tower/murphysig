@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-28",
+  "instrument": "scripts/sig_audit.py",
+  "split": "2026-09-05",
+  "repos": 16,
+  "all_repos": {
+    "signed": 3535,
+    "reviewed": 1750,
+    "review_entries": 6237,
+    "entries_with_both_models": 6000,
+    "entries_by_another_model": 3919,
+    "files_reviewed_by_another_model": 997,
+    "confidence_latest_vs_signed": {
+      "up": 443,
+      "held": 428,
+      "down": 215
+    },
+    "files_admitting_unverified": 737,
+    "signers": {
+      "claude-opus-5-5": 1105,
+      "claude-fable-5-2": 716,
+      "claude-fable-5": 537,
+      "claude-opus-4-8": 468,
+      "claude-fable-5-1": 297,
+      "claude-opus-5": 159,
+      "claude-opus-5-6": 64,
+      "claude-opus-4-7": 61,
+      "no model named": 29,
+      "claude-sonnet-4-6": 27,
+      "claude-sonnet-5": 26,
+      "claude-opus-4-6": 18,
+      "claude-sonnet-5-5": 14,
+      "claude-opus-4-5-20251101": 6,
+      "claude-3-5-sonnet-20241022": 2,
+      "claude-sonnet-4-5-20250514": 2,
+      "gpt-5-2-thinking": 1,
+      "claude-opus-4-6-20250610": 1,
+      "gemini-2-0-flash-001": 1,
+      "claude-opus-4-5-20250514": 1
+    },
+    "by_month": {
+      "2026-01": {
+        "edits": 13,
+        "reviewed": 7,
+        "rate": 0.538
+      },
+      "2026-02": {
+        "edits": 3,
+        "reviewed": 3,
+        "rate": 1.0
+      },
+      "2026-03": {
+        "edits": 6,
+        "reviewed": 4,
+        "rate": 0.667
+      },
+      "2026-04": {
+        "edits": 19,
+        "reviewed": 6,
+        "rate": 0.316
+      },
+      "2026-05": {
+        "edits": 16,
+        "reviewed": 4,
+        "rate": 0.25
+      },
+      "2026-06": {
+        "edits": 718,
+        "reviewed": 101,
+        "rate": 0.141
+      },
+      "2026-07": {
+        "edits": 491,
+        "reviewed": 113,
+        "rate": 0.23
+      },
+      "2026-08": {
+        "edits": 411,
+        "reviewed": 68,
+        "rate": 0.165
+      },
+      "2026-09": {
+        "edits": 911,
+        "reviewed": 594,
+        "rate": 0.652
+      },
+      "2026-10": {
+        "edits": 1053,
+        "reviewed": 916,
+        "rate": 0.87
+      },
+      "2026-11": {
+        "edits": 1544,
+        "reviewed": 1183,
+        "rate": 0.766
+      },
+      "2026-12": {
+        "edits": 832,
+        "reviewed": 583,
+        "rate": 0.701
+      }
+    },
+    "before_split": {
+      "edits": 1771,
+      "reviewed": 333,
+      "rate": 0.188
+    },
+    "after_split": {
+      "edits": 4246,
+      "reviewed": 3249,
+      "rate": 0.765
+    }
+  },
+  "same_six_repos": {
+    "names": [
+      "cartogram",
+      "dyslexia-ai",
+      "m1k3",
+      "murphysig",
+      "rubin",
+      "tacit"
+    ],
+    "before_split": {
+      "edits": 1756,
+      "reviewed": 333
+    },
+    "after_split": {
+      "edits": 3121,
+      "reviewed": 2498
+    },
+    "each": {
+      "cartogram": {
+        "before_split": {
+          "edits": 44,
+          "reviewed": 12,
+          "rate": 0.273
+        },
+        "after_split": {
+          "edits": 50,
+          "reviewed": 38,
+          "rate": 0.76
+        }
+      },
+      "dyslexia-ai": {
+        "before_split": {
+          "edits": 187,
+          "reviewed": 30,
+          "rate": 0.16
+        },
+        "after_split": {
+          "edits": 145,
+          "reviewed": 108,
+          "rate": 0.745
+        }
+      },
+      "m1k3": {
+        "before_split": {
+          "edits": 1347,
+          "reviewed": 229,
+          "rate": 0.17
+        },
+        "after_split": {
+          "edits": 2830,
+          "reviewed": 2275,
+          "rate": 0.804
+        }
+      },
+      "murphysig": {
+        "before_split": {
+          "edits": 87,
+          "reviewed": 40,
+          "rate": 0.46
+        },
+        "after_split": {
+          "edits": 67,
+          "reviewed": 65,
+          "rate": 0.97
+        }
+      },
+      "rubin": {
+        "before_split": {
+          "edits": 19,
+          "reviewed": 4,
+          "rate": 0.211
+        },
+        "after_split": {
+          "edits": 11,
+          "reviewed": 9,
+          "rate": 0.818
+        }
+      },
+      "tacit": {
+        "before_split": {
+          "edits": 72,
+          "reviewed": 18,
+          "rate": 0.25
+        },
+        "after_split": {
+          "edits": 18,
+          "reviewed": 3,
+          "rate": 0.167
+        }
+      }
+    }
+  }
+}

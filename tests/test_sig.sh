@@ -13,6 +13,9 @@
 # exhaustively cover every comment style or every flag combination.
 # Open: Should we wire this into CI? Currently runs only when invoked directly.
 #
+# Review: Kev + claude-opus-5-6, 2026-12-28 — the Open is closed: CI runs every
+# tests/*.sh now. Four `sig questions` cases added. Confidence 0.8.
+#
 # Review: Kev + claude-fable-5-1, 2026-09-05 — added the drift/summary gallery test
 # (git repo with a back-dated commit; hooks disabled in the fixture repo so the
 # global pre-commit doesn't fire inside a test). Confidence 0.75.
@@ -260,6 +263,45 @@ EOF
     out=$("$SIG" gallery 2>&1)
     assert_not_contains "$out" "Drift:" "a file whose only commit is its import has no drift"
     assert_contains "$out" "0 drifted" "footer counts no drift for signed-then-imported files"
+    cd / && rm -rf "$d"
+}
+
+echo "test_init_declares_the_model_id_rule"
+{
+    d=$(mk_workspace) && cd "$d"
+    "$SIG" init >/dev/null 2>&1 </dev/null
+    assert_contains "$(cat .murphysig)" 'write `model unknown`' "init's declaration says what to write when the id isn't known"
+    cd / && rm -rf "$d"
+}
+
+echo "test_questions_reads_the_files_own_signature"
+{
+    d=$(mk_workspace) && cd "$d"
+    cat > wrapped.py <<'EOF'
+# The Open: field is described here before any signature.
+# Signed: Kev + claude-opus-4-7, 2026-04-01
+# Confidence: 0.7 - tested
+# Open: Does the retry loop
+# survive a token refresh?
+#
+# Review: Kev + claude-fable-5, 2026-07-01 - no change.
+x = 1
+EOF
+    cat > template.md <<'EOF'
+# Doc
+```
+Signed: [You] + [model], [date]
+Open: [Unresolved questions]
+```
+EOF
+    cat > quoted.json <<'EOF'
+{"content": "# Signed: x + y, 2026-01-01\n# Open: quoted, not asked"}
+EOF
+    out=$("$SIG" questions 2>&1)
+    assert_contains "$out" "Does the retry loop survive a token refresh?" "questions joins a wrapped Open: line"
+    assert_not_contains "$out" "described here" "questions ignores prose above the signature"
+    assert_not_contains "$out" "Unresolved questions" "questions ignores fenced templates"
+    assert_not_contains "$out" "quoted, not asked" "questions ignores JSON"
     cd / && rm -rf "$d"
 }
 

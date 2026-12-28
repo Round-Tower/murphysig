@@ -48,6 +48,12 @@ MODEL = re.compile(
 )
 DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
 CONFIDENCE = re.compile(r"[Cc]onfidence\b[^.\n\d]{0,30}?(?P<n>[01]\.\d+|1\.0)")
+# The author saying, in the file, that something was not checked.
+UNVERIFIED = re.compile(
+    r"\bunverified\b|\bverify[- ](?:by|on|in|at)\b|\bnot (?:yet )?(?:been )?(?:reproduced|verified|tested|measured|"
+    r"seen|run|driven|checked|proven|validated)\b|\buntested\b|\bunproven\b|\bunmeasured\b|\bnever (?:run|tested|driven)\b",
+    re.I,
+)
 SKIP_SUFFIX = {".json", ".jsonl", ".lock", ".sum", ".svg", ".png", ".jpg", ".pdf"}
 SKIP_PART = {"node_modules", "vendor", "Pods", "dist", "build", "third_party"}
 PROSE = {".md", ".markdown", ".txt", ".rst", ".adoc"}
@@ -61,6 +67,26 @@ class Sig:
     models: list[str] = field(default_factory=list)
     confidence: float | None = None
     reviews: list[tuple[str | None, float | None]] = field(default_factory=list)
+    dates: list[str] = field(default_factory=list)  # one per review, "" if undated
+    signatures: int = 0  # some files carry one per section
+    unverified: int = 0  # entries (signature or review) that admit an unchecked thing
+
+    def confidence_change(self) -> int | None:
+        """Sign of latest-dated confidence minus the signed one; None if unclear.
+
+        Files list reviews newest-first or oldest-first, so order comes from the
+        dates. Same-day entries with different numbers, and files with several
+        signatures, are ambiguous and left out."""
+        if self.signatures != 1 or self.confidence is None or not all(self.dates):
+            return None
+        rated = [(d, c) for d, (_, c) in zip(self.dates, self.reviews) if c is not None]
+        if not rated:
+            return None
+        last = {c for d, c in rated if d == max(rated)[0]}
+        if len(last) != 1:
+            return None
+        now = last.pop()
+        return (now > self.confidence) - (now < self.confidence)
 
 
 def canon(model: str) -> str:
@@ -92,6 +118,12 @@ def unfenced(text: str, path: str) -> list[str]:
     return out
 
 
+def entry_is_open(line: str, path: str) -> bool:
+    """Docstrings and prose carry no comment marker, so only a blank line ends them."""
+    return bool(line) and (line[0].isalpha() or line[0] in "(`'\"[-") and not re.match(
+        r"(?:import|from|package|def|class|func|struct|enum|val|var|let|const|public|private|internal|final|@)\b", line)
+
+
 def is_review(line: str) -> re.Match[str] | None:
     """The substring checks are for speed: this runs on every changed line."""
     line = line.strip()
@@ -114,16 +146,24 @@ def parse(text: str, path: str) -> Sig | None:
         elif review and entries:
             entry = [review["body"]]
             entries.append(("review", entry))
-        elif entry and len(entry) < 40:
+        elif entry and len(entry) < 40 and re.match(r"(?:#|//|\*|--)", line):
             entry.append(line)
+        elif entry and entry_is_open(line, path):
+            entry.append(line)
+        else:
+            entry = []  # the comment ended; code below is not part of the entry
     for kind, body in entries:
         joined = "\n".join(body)
         numbers = [float(m["n"]) for m in CONFIDENCE.finditer(joined)]
+        if sig is None:  # entries always start with a signature
+            sig = Sig(first_model(body[0]), confidence=numbers[0] if numbers else None)
         if kind == "signed":
-            if sig is None:
-                sig = Sig(first_model(body[0]), confidence=numbers[0] if numbers else None)
-        elif sig is not None:
+            sig.signatures += 1
+        else:
             sig.reviews.append((first_model("\n".join(body[:2])), numbers[-1] if numbers else None))
+            when = DATE.search(body[0])
+            sig.dates.append(when[0] if when else "")
+        sig.unverified += bool(UNVERIFIED.search(" ".join(re.sub(r"^(?:#+|//+|\*+|--)\s*", "", x) for x in body)))
     return sig
 
 
@@ -216,13 +256,7 @@ def rate(rows: list[bool]) -> dict[str, float | int]:
 def summarise(sigs: list[Sig], rows: list[tuple[str, bool]], split: str) -> dict:
     reviewed = [s for s in sigs if s.reviews]
     named = [(s.signer, model) for s in sigs if s.signer for model, _ in s.reviews if model]
-    moves: Counter[str] = Counter()
-    for s in sigs:
-        prev = s.confidence
-        for _, now in s.reviews:
-            if now is not None and prev is not None:
-                moves["up" if now > prev else "down" if now < prev else "held"] += 1
-            prev = now if now is not None else prev
+    moves = Counter(c for s in sigs if (c := s.confidence_change()) is not None)
     months: dict[str, list[bool]] = {}
     for day, ok in rows:
         months.setdefault(day[:7], []).append(ok)
@@ -234,7 +268,8 @@ def summarise(sigs: list[Sig], rows: list[tuple[str, bool]], split: str) -> dict
         "entries_by_another_model": sum(a != b for a, b in named),
         "files_reviewed_by_another_model": sum(
             any(m and s.signer and m != s.signer for m, _ in s.reviews) for s in sigs),
-        "confidence_moves": dict(moves),
+        "confidence_latest_vs_signed": {"up": moves[1], "held": moves[0], "down": moves[-1]},
+        "files_admitting_unverified": sum(bool(s.unverified) for s in sigs),
         "signers": dict(Counter(s.signer or "no model named" for s in sigs).most_common()),
         "before_split": rate([ok for d, ok in rows if d < split]),
         "after_split": rate([ok for d, ok in rows if d >= split]),

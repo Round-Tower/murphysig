@@ -12,6 +12,8 @@
 # Confidence: 0.8 — covers the discovery matrix (neither / CLAUDE.md / AGENTS.md
 # / both) and idempotency. Doesn't test the git-config author fallback chain.
 # Open: Should CI run these? Currently invoked directly, like test_sig.sh.
+#
+# Review: Kev + claude-opus-5-6, 2026-12-28 — the Open is closed: CI runs it.
 
 set -uo pipefail
 

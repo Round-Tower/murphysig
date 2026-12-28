@@ -863,3 +863,23 @@ Review: Kev + claude-fable-5-1, 2026-09-06 (later) — audit re-run bullet.
 -->
 
 ---
+
+---
+## Session — 2026-12-28 · feat/practice-evidence · the 11% → 0% headline withdrawn; identity run; practice counted
+
+- **Claims review found the honesty test was broken.** The warm prompt's example held the `Prior: Unknown` line it
+  was scored on, and no rubric asked *which* model was named (0/396 archived signatures name the right one).
+- **Identity run** (`results/identity/runs/2026-12-28_identity-10`, pre-registered, regex-scored): exact model named
+  0/450 untold, 150/150 told. Rule alone: `Prior: Unknown` 0 → 61%. Invented humans: 9/150 with and without.
+- **Practice counted** by `scripts/sig_audit.py` (a kept instrument at last): 3,535 signed files, larger edits with a
+  review 19% → 80% across the 5 September hook (same six repos), 65% of entries by a different model, 737 files
+  admitting something unchecked. A 40-entry read says "Review:" mostly means change note, not second opinion.
+- **Outside use:** one developer, 29 public repos, declared 2026-10-26; no signed files in the six cloned.
+- **HN:** guidelines now say no generated or AI-edited text in posts or comments. The v3 draft can't be posted. Kev writes it.
+- **Open:** filler rate since the hook; does an agent told its id keep using it late in a long session; og-image still says v0.3.3.
+
+<!--
+Signed: Kev + claude-opus-5-6, 2026-12-28
+Format: MurphySig v0.4 (https://murphysig.dev/spec)
+Confidence: 0.85
+-->

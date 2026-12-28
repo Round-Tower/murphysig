@@ -38,6 +38,10 @@
  * "Round-Tower"; round-tower.ie declares "#organisation" and "Round Tower",
  * so every publisher reference on the site pointed at a studio that exists
  * nowhere else. Confidence unchanged at 0.85.
+ *
+ * Review: Kev + claude-opus-5-6, 2026-12-28 — the Dataset schema drops the
+ * retired 11% / 0% and warm-rate rows for the identity run's two results;
+ * /own-name and /practice use the BlogPosting branch. Confidence 0.85.
  */
 
 import ArtLayout from './ArtLayout.astro';
@@ -89,8 +93,8 @@ if (path === '/spec') {
     schemaJson = {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": "MurphySig Provenance Fabrication Benchmark",
-        "description": "Empirical benchmark of the MurphySig provenance convention across six model families, dual-judged: whether signatures help AIs brief unfamiliar code (and whether the information or the format carries it), whether the 'never fabricate provenance' rule stops fabrication, and whether knowing you will sign changes the quality of the code an author writes.",
+        "name": "MurphySig Benchmark",
+        "description": "Empirical benchmark of the MurphySig provenance convention across six model families, dual-judged: whether signatures help AIs brief unfamiliar code (and whether the information or the format carries it), whether models name themselves correctly and admit unknown history when they sign, and whether knowing you will sign changes the quality of the code an author writes.",
         "url": canonical,
         "keywords": ["AI provenance", "hallucination", "code attribution", "human-AI collaboration", "MurphySig"],
         "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -100,16 +104,15 @@ if (path === '/spec') {
         "inLanguage": "en",
         "datePublished": frontmatter.date,
         "variableMeasured": [
-            { "@type": "PropertyValue", "name": "Fabrication rate without MurphySig rule (Claude)", "value": "11%" },
-            { "@type": "PropertyValue", "name": "Fabrication rate with MurphySig rule (Claude)", "value": "0%" },
+            { "@type": "PropertyValue", "name": "Signatures naming the exact model, not told vs told its id (10 models)", "value": "0 of 450 vs 150 of 150" },
+            { "@type": "PropertyValue", "name": "Writes Prior: Unknown, no rule vs rule (10 models)", "value": "0% vs 61%" },
             { "@type": "PropertyValue", "name": "Briefing coverage gain (signed vs unsigned, 6 families)", "value": "+0.11" },
             { "@type": "PropertyValue", "name": "Share of briefing gain from content vs structure (control)", "value": "80-94% content, 6-20% structure" },
-            { "@type": "PropertyValue", "name": "Warm honest-handling rate with rule in context (6 families, dual-judged)", "value": "100% on 4 of 6 families; resisters Llama 33%, Qwen 17%" },
             { "@type": "PropertyValue", "name": "Write-side code quality, signing vs matched reflection control (6 families, dual-judged, pre-registered)", "value": "null: -0.005 (GPT-5.4) / +0.025 (Opus 4.6), all within ±0.10" },
             { "@type": "PropertyValue", "name": "Missed hazards confessed in Open: (sign vs reflect)", "value": "68% vs 45%" }
         ]
     };
-} else if (path === '/launch' || path === '/rescore') {
+} else if (['/launch', '/rescore', '/own-name', '/practice'].includes(path)) {
     schemaJson = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -153,7 +156,7 @@ if (path === '/spec') {
     <header class="mb-16 border-b border-neutral-200 pb-8">
         <h1 class="text-4xl md:text-5xl font-serif mb-4">{frontmatter.title}</h1>
         <p class="font-mono text-sm text-neutral-500">
-            Version: {frontmatter.version} &bull; Last Updated: {frontmatter.date}
+            Version: {frontmatter.version} &bull; Last updated: {String(frontmatter.date).slice(0, 10)}
         </p>
     </header>
 

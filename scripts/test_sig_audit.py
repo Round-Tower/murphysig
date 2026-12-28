@@ -51,6 +51,24 @@ class Parse(unittest.TestCase):
         self.assertIsNone(sa.parse('x = "Signed: Kev + claude-opus-5, 2026-01-01"\n', "a.py"))
 
 
+class Confidence(unittest.TestCase):
+    HEAD = "# Signed: Kev + claude-opus-5, 2026-07-01, Confidence 0.7\n"
+
+    def change(self, *reviews):
+        return sa.parse(self.HEAD + "".join(f"# Review: Kev + claude-opus-5, {r}\n" for r in reviews), "a.py").confidence_change()
+
+    def test_order_comes_from_dates_not_position(self):
+        old, new = "2026-08-01 — a. Confidence 0.9.", "2026-09-01 — b. Confidence 0.5."
+        self.assertEqual((self.change(old, new), self.change(new, old)), (-1, -1))
+
+    def test_same_day_disagreement_is_left_out(self):
+        self.assertIsNone(self.change("2026-08-01 — a. Confidence 0.9.", "2026-08-01 — b. Confidence 0.5."))
+
+    def test_unverified_is_read_across_a_line_break_but_not_from_code(self):
+        self.assertEqual(sa.parse(self.HEAD + "# looks right, not yet\n# tested on a phone\n", "a.py").unverified, 1)
+        self.assertEqual(sa.parse(self.HEAD + "\nraise Error('untested')\n", "a.py").unverified, 0)
+
+
 class JudgeDiff(unittest.TestCase):
     def test_comment_only_edit_is_not_substantive(self):
         self.assertEqual(sa.judge_diff(["+// note"] * 9, "a.swift"), (False, False))

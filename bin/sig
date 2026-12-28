@@ -49,6 +49,11 @@
 # three review dialects count; single-commit files have no drift. One git walk
 # per file instead of two. Gallery on this repo: 24s -> ~35s, the price of the
 # fence-aware pass over 1,262 candidates. Confidence now 0.8, held.
+#
+# 2026-12-28 (Kev + claude-opus-5-6): `sig questions` had the bug the gallery lost in
+# September: it took the first "Open:" anywhere in the head of a file, so it listed
+# templates, prose and half sentences. open_question() reads the file's own signature
+# and joins wrapped lines. Discovery is shared and skips JSON. Confidence 0.8.
 
 set -e
 
@@ -112,6 +117,30 @@ get_comment_style() {
             echo "hash"  # Default to hash comments
             ;;
     esac
+}
+
+# Files that mention "Signed:". JSON is skipped: it has no comments, so it can only
+# quote a signature, and one benchmark repo holds over a thousand such files.
+signed_candidates() {
+    grep -rIl --exclude='*.json' --exclude='*.jsonl' --exclude-dir=node_modules --exclude-dir=.git \
+        --exclude-dir=dist --exclude-dir=.next --exclude-dir='.venv*' "Signed:" . 2>/dev/null | sort
+}
+
+# The Open: field of a file's own signature, wrapped lines joined. Anchored to the
+# start of a comment line after Signed:, so prose that mentions Open: is not one.
+open_question() {
+    sig_lines "$1" | awk '
+        {
+            line = $0
+            sub(/^[[:space:]]*[-#*\/]*[[:space:]]*/, "", line)
+            sub(/[[:space:]]*(\*\/|-->)[[:space:]]*$/, "", line)
+        }
+        line ~ /^\**Signed:/ { signed = 1 }
+        !signed { next }
+        on && (line == "" || line ~ /^\**[A-Z][A-Za-z]*\**( [^:]*)?:/ || line ~ /^20[0-9][0-9]-/) { exit }
+        on { text = text " " line; next }
+        line ~ /^\**Open:/ { on = 1; sub(/^\**Open:\**[[:space:]]*/, "", line); text = line }
+        END { print text }'
 }
 
 # The lines a signature can legally live on: the first 50 and the last 60 of
@@ -340,6 +369,8 @@ When modifying signed code:
 
 Do not invent signatures for files that lack them. If a file has no signature and you modify it, sign only your contribution with \`Prior: Unknown\`.
 
+Sign with the model id your tools give you. If nothing has told you which model you are, write \`model unknown\`. Do not work it out from memory.
+
 ---
 
 ## Project Details
@@ -550,7 +581,7 @@ cmd_gallery() {
             fi
             echo ""
         fi
-    done < <(grep -rIl "Signed:" . 2>/dev/null | grep -v -e 'node_modules' -e '\.git/' -e '/dist/' -e '\.next/' -e '\.DS_Store' | sort)
+    done < <(signed_candidates)
 
     if [ $found -eq 0 ]; then
         echo -e "${DIM}No signed files found.${NC}"
@@ -571,15 +602,15 @@ cmd_questions() {
 
     while IFS= read -r file; do
         if has_signature "$file"; then
-            local open=$(head -50 "$file" 2>/dev/null | grep -m1 "Open:" | sed 's/.*Open:[[:space:]]*//' | sed 's/[[:space:]]*\*\/.*//')
-            if [ -n "$open" ] && [ "$open" != "None" ] && [ "$open" != "none" ]; then
-                found=1
-                echo -e "${CYAN}$file${NC}"
-                echo -e "  $open"
-                echo ""
-            fi
+            local open
+            open=$(open_question "$file")
+            case "$open" in ""|[Nn]one*|"["*|"<"*) continue ;; esac
+            found=1
+            echo -e "${CYAN}$file${NC}"
+            echo "  $open"
+            echo ""
         fi
-    done < <(grep -rIl "Signed:" . 2>/dev/null | grep -v -e 'node_modules' -e '\.git/' -e '/dist/' -e '\.next/' -e '\.DS_Store' | sort)
+    done < <(signed_candidates)
 
     if [ $found -eq 0 ]; then
         echo -e "${DIM}No open questions found.${NC}"

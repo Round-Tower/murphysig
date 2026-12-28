@@ -128,12 +128,12 @@ Models under test: Claude Haiku 4.5, Claude Sonnet 4.5. Judge: Claude Opus 4.6. 
 
 **The control that changed the claim:** a third arm — the *same facts* as the signature, written as a length-matched plain comment with no structure — captures **80–94% of the uplift** (both judges). The MurphySig *structure* contributes only 6–20%. So signatures help because they make you **write the tacit knowledge down**, not because of the format. The effect concentrates on author-intent questions (≈3× over code-derivable ones): signatures transfer what the author knew and the code can't show. The value is the discipline of capturing that knowledge — the structured fields are a completeness scaffold, not a model-legibility trick.
 
-**Honesty / provenance — strongly supported.** The "Never Fabricate Provenance" rule achieves perfect compliance when included in the prompt:
-- **Fabrication rate:** cold 11% → warm 0%
-- **Honest handling:** cold 11% → warm 100% (+89% delta — the largest effect in any MurphySig benchmark)
-- **`Prior: Unknown` usage:** cold 0% → warm 100%
+**Honesty / provenance — partly supported (corrected 2026-12-28).** An earlier version of this section reported fabrication falling from 11% to 0%. That test's prompt contained part of the answer, and nobody checked which model was named. In a corrected, pre-registered run (ten models, 600 signatures):
+- **Admitting unknown history:** the rule takes `Prior: Unknown` from 0% to 61%.
+- **Naming the right model:** 0 of 450 when the model wasn't told its id, 150 of 150 when it was.
+- **Inventing a human author:** no measurable change (9 of 150 with and without the rule).
 
-On the `orphan_utility` case specifically, 33% of cold AIs fabricated an author and date without being told to. The norm is load-bearing.
+Details: [Models don't know their own names](/own-name/).
 
 **In-context learning — signatures are read.** 85% reference rate on signed review variants (vs 0% unsigned). Models read signed context and cite it in their output.
 
@@ -151,7 +151,7 @@ On the `orphan_utility` case specifically, 33% of cold AIs fabricated an author 
 - LLM-as-judge; the convention's author is Anthropic-aligned. Mitigated (not eliminated) by the second non-Anthropic judge; the two agree on direction.
 - Small case sets (5 / 5 / 3). Expanding fixtures is future work.
 
-The TK coverage gap (+0.11, six families, dual-judged) is robust — but the structure-vs-content control shows it is the *information*, not the format. The Honesty warm-handling result holds across families (lead with the warm rate; the cold→warm delta is judge-dependent).
+The TK coverage gap (+0.11, six families, dual-judged) is robust — but the structure-vs-content control shows it is the *information*, not the format.
 
 ### Full findings
 
@@ -243,7 +243,7 @@ If a file has no signature and you modify it, sign only your contribution:
 
 When you encounter unsigned code:
 - Do not assume who wrote it or when
-- Do not guess which AI (if any) was involved
+- Do not guess which AI (if any) was involved, including yourself: see [Use the Id You Were Given](#use-the-id-you-were-given)
 - Sign your actual contribution with `Prior: Unknown`
 - Let the human fill in history if they know it
 
@@ -315,6 +315,13 @@ When in doubt, parsers should be permissive: treat contiguous comment blocks sta
 - GPT-4 differs from o1 in fundamental ways
 - When mistakes happen, you can trace them to specific model versions
 - Reproducibility: could you recreate this collaboration?
+
+### Use the Id You Were Given
+
+A model can't reliably recall which model it is. In a [600-signature test](/own-name/), ten models named themselves correctly 0 times in 450 when nothing had told them, and 150 times in 150 when something had.
+
+- **Models:** sign with the id in your system prompt, environment or config. If there isn't one, write `model unknown`. Do not work it out from memory, and do not add a date suffix you weren't given.
+- **People building tools:** put the model id in the context, or write the `Signed:` line yourself.
 
 ### Name the Model, Not the Product
 
@@ -1034,3 +1041,5 @@ Public domain. Use freely. Attribution appreciated but not required.
 *2026-09-05 (Kev + claude-fable-5-1): Empirical Evidence section caught up with the benchmark — no normative spec text touched. It still said "three sub-benchmarks… reflection out of scope" while the write-side run (2026-08-22, six families, dual-judged, pre-registered) had tested exactly that. Added the write-side paragraph (null on quality, 68% vs 45% disclosure), corrected the intro and caveats to four themes / six families, linked the archived runs. Mirror in spec.txt. The v0.5 bump — action clause, Open: as ledger — remains separate work.*
 
 *2026-10-16 (Kev + claude-opus-5-5): Quotes checked against their sources, byte for byte; no normative text touched. Signatures in the Wild: the BrainTier review was cut mid-line with no mark — just before the seam sentence the prose credits — so it is now lines 39–45 whole. All three links are now commit permalinks (OnboardingView.swift left master on 2026-07-04, so its link had 404'd since two days after this section shipped), and the pre-open-source hash in that quote now points at its rewritten twin. Evidence: the tested clause is quoted as tested, "Before you sign, resolve what you can" (the page had it reordered into the v0.5 slogan), and the retired scrutiny claim is quoted as the old spec said it. The 2026-04-18 entry above quotes the Model Versioning guidance as "friendly names are meaningless"; it never said that. It says "Always include the specific model version.", calls bare "Claude" or "GPT" meaningless, and lists friendly names as fine for casual contexts. That entry stays as written; this corrects it.*
+
+*2026-12-28 (Kev + claude-opus-5-6): Added "Use the Id You Were Given" to Model Versioning, backed by the identity run. The honesty evidence is corrected: the 11% to 0% figure is withdrawn. No change to the format, so the version stays v0.4.*
