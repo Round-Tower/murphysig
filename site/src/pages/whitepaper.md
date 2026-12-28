@@ -3,7 +3,6 @@ layout: ../layouts/MarkdownLayout.astro
 title: "MurphySig: Foundational Whitepaper"
 version: 0.1.0
 date: 2026-09-05
-updated: 2026-12-28
 description: Why legible provenance matters in the age of AI collaboration — what four benchmarks across six model families taught us, what nine months and 1,305 signed files look like in practice, and where a visible signature sits next to the invisible watermark every model now carries.
 ogType: article
 ---

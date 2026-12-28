@@ -51,15 +51,13 @@ The CLI tool lives at `bin/sig` (bash script, run with `./bin/sig help`).
 
 - **Layouts**: `ArtLayout.astro` is the base layout (SEO, fonts, footer nav). `MarkdownLayout.astro` wraps it for long-form prose pages (spec, whitepaper).
 - **Pages**: `index.astro` (homepage), `spec.md` and `whitepaper.md` (markdown pages using `MarkdownLayout`), `404.astro`
-- **Styles**: `global.css` — Tailwind imports, typography plugin, the theme. Font: Atkinson Hyperlegible Next, with its Mono for code.
+- **Styles**: `global.css` — Tailwind imports, typography plugin, CSS custom properties for the "printed manifesto" aesthetic. Fonts: Instrument Serif (headings), Inter (body), JetBrains Mono (code).
 - **Public**: `llms.txt` (AI-optimized summary), `spec.txt` (plain text spec), `robots.txt`, `sitemap.xml`, `favicon.svg`
 - **`sitemap.xml` is hand-maintained** (no Astro sitemap plugin, because it lists `llms.txt` and `spec.txt`). Bump `lastmod` on content edits; run `site/scripts/submit-indexnow.sh` after a deploy.
 
 ### Design language
 
-Blue biro on cool white (`#16245c` on `#fafbff`), one type family (Atkinson Hyperlegible, chosen for dyslexic readers), and a yellow highlighter. **Yellow means one thing only: a signature saying what wasn't checked.** Never use it as decoration. No all-caps labels, no long italics, left-aligned text. Tokens are in `global.css`.
-
-Homepage signatures come from `scripts/pull_notes.py` (source repo, commit, line range), never typed. `--check` compares them with git. Kev cleared quoting signatures, not code, from private repos on 2026-12-28.
+Typography-first, "printed manifesto" feel. Paper-tone background (`#fbfaf8`), ink-dark text (`#1a1a1a`). All design tokens are CSS custom properties in `global.css`.
 
 ## MurphySig Convention (This Repo Practices What It Preaches)
 

@@ -48,10 +48,6 @@
  * @id round-tower.ie uses for itself, the licence, the source repo and the
  * spec. The description now says what MurphySig is for (it read "for
  * creative work", with no mention of AI). Confidence unchanged at 0.9.
- *
- * 2026-12-28 (Kev + claude-opus-5-6): Redesign. A header with the main pages
- * (the only nav was in the footer), Atkinson Hyperlegible for everything, a
- * plainer footer. The January Open about dark mode stands. Confidence 0.85.
  */
 
 import '../styles/global.css';
@@ -72,26 +68,14 @@ interface Props {
     schemaJson?: object;
     /** Open Graph object type. "article" for long-form posts; defaults to "website". */
     ogType?: string;
-    /** Let the page set its own width (the homepage). */
-    wide?: boolean;
 }
-
-const NAV = [
-    ['/practice/', 'In practice'],
-    ['/own-name/', 'Own names'],
-    ['/benchmark/', 'Evidence'],
-    ['/spec/', 'Spec'],
-    ['https://github.com/Round-Tower/murphysig', 'GitHub'],
-];
-const here = Astro.url.pathname.replace(/\/?$/, '/');
 
 const {
     title,
     description = SITE_DESCRIPTION,
     canonical = "https://murphysig.dev",
     schemaJson,
-    ogType = "website",
-    wide = false
+    ogType = "website"
 } = Astro.props;
 
 const siteTitle = "MurphySig";
@@ -141,35 +125,30 @@ const renderedSchema = schemaJson ?? homeSchema();
              Without this class, charts render in their final state. -->
         <script is:inline>document.documentElement.classList.add('js');</script>
 
-        <!-- Atkinson Hyperlegible: drawn for legibility -->
+        <!-- Typography: The Soul of the Project -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 	</head>
 	<body class="antialiased min-h-screen selection:bg-black selection:text-white">
-        <header class="site-head">
-            <a href="/" class="brand">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22 C8 14, 12 10, 16 12 C20 14, 18 20, 14 22 C10 24, 12 18, 18 14 C22 11, 26 10, 26 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                MurphySig
-            </a>
-            <nav aria-label="Main">
-                {NAV.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
-            </nav>
-        </header>
-		<main class={wide ? 'px-6 pt-10 md:pt-16 pb-28' : 'max-w-3xl mx-auto px-6 pt-10 md:pt-16 pb-28'}>
+		<main class="max-w-3xl mx-auto px-6 py-20 md:py-32">
             <slot />
         </main>
         
-        <footer class="max-w-[75rem] mx-auto px-6 pb-16 text-neutral-600">
-            <nav aria-label="More" class="flex flex-wrap gap-x-6 gap-y-2 underline underline-offset-4 decoration-neutral-300">
-                <a href="/signed/">Who uses it</a>
-                <a href="/whitepaper/">Whitepaper</a>
-                <a href="/launch/">Field report, April</a>
-                <a href="/rescore/">First correction, June</a>
-                <a href="/about/">About Kev</a>
-                <a href="/llms.txt">For AI systems</a>
+        <footer class="max-w-3xl mx-auto px-6 pb-20 text-sm text-neutral-600 font-mono">
+            <nav class="flex flex-wrap gap-x-6 gap-y-2 mb-4">
+                <a href="/" class="hover:text-black transition-colors">Home</a>
+                <a href="/spec" class="hover:text-black transition-colors">Spec</a>
+                <a href="/practice/" class="hover:text-black transition-colors">Practice</a>
+                <a href="/own-name/" class="hover:text-black transition-colors">Own name</a>
+                <a href="/benchmark" class="hover:text-black transition-colors">Benchmark</a>
+                <a href="/signed" class="hover:text-black transition-colors">Registry</a>
+                <a href="/whitepaper" class="hover:text-black transition-colors">Whitepaper</a>
+                <a href="/about" class="hover:text-black transition-colors">About</a>
+                <a href="https://github.com/Round-Tower/murphysig" class="hover:text-black transition-colors">GitHub</a>
+                <a href="https://github.com/kpmmmurphy" class="hover:text-black transition-colors">@kpmmmurphy</a>
             </nav>
-            <p class="mt-4">MurphySig v0.4. Public domain. Made by <a href="https://round-tower.ie" class="underline underline-offset-4 decoration-neutral-300">Round Tower</a>.</p>
+            <span class="tracking-tight">MurphySig v0.4 <span class="text-neutral-300 mx-2">·</span> <span class="text-neutral-400">murphysig.dev</span></span>
         </footer>
 
         <script>
