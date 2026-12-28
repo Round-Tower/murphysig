@@ -91,4 +91,6 @@ The spec and whitepaper exist in two forms each:
 Changes to spec content need to be kept in sync across these formats, plus `site/public/init.sh` and `site/public/murphysig-template.txt` when adoption copy changes.
 
 - **When a claim changes, grep every surface**, not just the spec: `index.astro`, `llms.txt`, the Schema.org in `MarkdownLayout.astro`, `site/src/pages/launch.md`, the README. Refuted-claim residue has slipped through before.
+- **The 11% → 0% fabrication claim is withdrawn** (2026-12-28, `/own-name`): the warm prompt leaked the answer and the rubric never checked the model name. Don't reuse it.
+- **`/practice` numbers** come from `scripts/sig_audit.py`; re-run it rather than editing them by hand.
 - **Every signature quoted on the site is verbatim from its source at a pinned commit**; mark elisions `[...]`.

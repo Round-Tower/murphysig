@@ -19,8 +19,10 @@ in the file's own comment syntax:
 # Open: <what you are unsure about / unresolved questions>
 ```
 
-Use your **precise** model identifier — `claude-opus-4-8`, not "Claude"; `gpt-5.4`,
-not "GPT". Models change every ~90 days; the version is the point.
+Use the **exact model id your tools give you**: `claude-opus-4-8`, not "Claude". Look in your
+system prompt, environment or config. If nothing has told you which model you are, write
+`model unknown`. Do not work it out from memory: ten models that weren't told named
+themselves correctly in 0 of 450 signatures (https://murphysig.dev/own-name).
 
 Example:
 
@@ -76,8 +78,7 @@ deserves a changelog.
 
 - **Never fabricate provenance.** If a file has no signature and you modify it, sign only
   your own contribution with `Prior: Unknown`. Do not invent authors, dates, or collaborator
-  models you weren't part of. (Empirically: with this rule in-context, AI fabrication of
-  provenance drops to ~0.)
+  models you weren't part of.
 - **Be honest about confidence.** "Sketchy — first time with this library" beats a made-up `0.7`.
 - **Credit the human too.** If a person directed the work, they're a co-author.
 
@@ -102,4 +103,7 @@ Reviews:
   pattern). Part of the same-day reach push that named the AGENTS.md
   ecosystems on the homepage. Confidence 0.8 - the guidance is a straight
   extension of existing rules; whether agents adopt it is verify-in-the-wild.
+- Kev + claude-opus-5-6, 2026-12-28: "Use your precise model identifier" asked for something
+  models can't recall; it now says where to look and what to write if it isn't there. The
+  "drops to ~0" claim is withdrawn. Confidence 0.85.
 -->

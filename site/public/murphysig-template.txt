@@ -26,8 +26,10 @@ signature and you modify it, sign only your contribution with
 `Prior: Unknown`. Do not invent authors, dates, or collaborator
 model versions you weren't part of.
 
-Empirically validated: with this rule in-context, AI fabrication of
-provenance drops from ~11% to 0% (murphysig.dev/benchmark).
+Sign with the model id your tools give you. If nothing has told you
+which model you are, write `model unknown`. Do not work it out from
+memory. Ten models that weren't told named themselves correctly in 0 of
+450 signatures; told, 150 of 150 (murphysig.dev/own-name).
 
 ---
 

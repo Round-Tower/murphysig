@@ -19,6 +19,8 @@ When modifying signed code:
 
 Do not invent signatures for files that lack them. If a file has no signature and you modify it, sign only your contribution with `Prior: Unknown`.
 
+Sign with the model id your tools give you. If nothing has told you which model you are, write `model unknown`. Do not work it out from memory.
+
 ---
 
 ## Project Details

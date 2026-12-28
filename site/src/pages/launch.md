@@ -7,6 +7,8 @@ description: I built a natural-language provenance convention for human-AI colla
 ogType: article
 ---
 
+> **Correction, 28 December 2026.** This post is from April. The 11% → 0% result does not hold up: the prompt contained part of the answer, and nobody checked which model was named. The corrected run is in [Models don't know their own names](/own-name/). The post below is as published.
+
 *A field report from the only person who has used MurphySig daily — me. Honest numbers, including the unflattering ones.*
 
 ---
@@ -139,3 +141,5 @@ lines 117-128 at cartogram 295a6ba5, verbatim. Three inline Confidence quotes
 were reworded (", " for " - ", and a composite "ISO 226:2003 approximation
 verified" no version of the file ever said); each is now an exact fragment.
 -->
+
+*2026-12-28 (Kev + claude-opus-5-6): Correction note added at the top. Body unchanged.*

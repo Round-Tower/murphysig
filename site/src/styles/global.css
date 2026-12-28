@@ -823,3 +823,98 @@ body {
 .prose em {
   font-style: italic;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   HOMEPAGE — anatomy, ledger, findings.
+   Signed: Kev + claude-opus-5-6, 2026-12-28, Confidence 0.8, Prior: Unknown
+   (signs only this block). Body text is ink, not grey, and at least 1.2rem:
+   Instrument Serif has a small x-height and the page is read by dyslexic people.
+   ═══════════════════════════════════════════════════════════════ */
+.home-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+.home-prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 40rem;
+}
+.home-prose p + p,
+.home-prose dl + p {
+  margin-top: 1.1rem;
+}
+.home-prose a {
+  text-decoration: underline;
+  text-decoration-color: #a1a1aa;
+  text-underline-offset: 3px;
+}
+.home-prose a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.anatomy {
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+}
+.anatomy-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.15rem 1.5rem;
+  padding: 0.8rem 0;
+}
+.anatomy-row + .anatomy-row {
+  border-top: 1px solid #e5e5e5;
+}
+.anatomy-row code {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 3.2vw, 0.95rem);
+}
+.anatomy-row span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: #57534e;
+}
+@media (min-width: 720px) {
+  .anatomy-row {
+    grid-template-columns: 1fr 13rem;
+    align-items: baseline;
+  }
+}
+
+.ledger {
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--color-ink);
+}
+.ledger > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+.ledger dt {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+}
+@media (min-width: 560px) {
+  .ledger > div {
+    grid-template-columns: 12.5rem 1fr;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+}
+
+.findings li + li {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #e5e5e5;
+}
+.findings strong {
+  font-weight: 600;
+}

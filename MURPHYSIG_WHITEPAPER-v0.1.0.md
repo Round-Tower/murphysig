@@ -11,12 +11,6 @@
 
 ---
 
-**Authors**: Kevin Murphy, Claude (claude-opus-4-6-20250610 for v0.0.2; claude-fable-5-1 for this revision)
-
-> **Revised, not rewritten.** The first version of this paper (February 2026) was written before any of MurphySig's claims had been tested. Between April and August 2026 we tested them — four themes, six model families, two independent judges — and two of the claims below did not survive. This revision keeps the argument, corrects the mechanism, and says plainly what the data supports. The operational form lives in the [specification](/spec/); the numbers live on the [benchmark page](/benchmark/).
-
----
-
 ## Abstract
 
 As we enter the era of ubiquitous AI collaboration, the provenance of our creative work is disappearing. Code, prose, and art are becoming black boxes—outputs without history. MurphySig is a proposal to reclaim that history. It is a convention for signing work with natural language context that is legible to both humans and machine intelligence. It imposes no tooling requirements, only a cultural one: that the *process* of creation is as valuable as the artifact itself.
@@ -68,17 +62,18 @@ Then we ran the control. The same facts, rewritten as a plain unstructured comme
 
 So the signature is not a prompt that changes how a model reads. It is the author's tacit knowledge, externalised. The model benefits because a mind did the work of articulating intent and uncertainty—not because of the syntax that mind used. The `Context` / `Confidence` / `Open` fields are a **completeness scaffold for the author**: a checklist for the things that live in your head and never reach the code. Fill it in as prose if you like. The discipline is the asset; the format is how we remember to practise it.
 
-One part of the convention *does* act directly on model behaviour, and it acts strongly: the **norm**. The project-level `.murphysig` file carries a rule—*never fabricate provenance; if you don't know who wrote it, write `Prior: Unknown`*. Without that rule in context, capable models asked to sign an unattributed file will sometimes invent an author, or lift one from a nearby comment. With it, four of six families reach 100% honest handling. Two families with weaker instruction-following comply cosmetically. The `.murphysig` file is not documentation. It is a behavioural contract, and it works where the model can follow it.
+One part of the convention *does* act directly on model behaviour: the **norm**. The project-level `.murphysig` file carries a rule—*never fabricate provenance; if you don't know who wrote it, write `Prior: Unknown`*. Given a bare prompt, none of ten models asked to sign an unattributed file said its history was unknown. With the rule, 61% of signatures did, unevenly: four families nearly always, four rarely. That is the extent of it. The rule does not measurably stop invented human authors, and it does not help a model get its own name right: untold, the ten models named themselves correctly 0 times in 450; told, 150 in 150. ([The run](https://murphysig.dev/own-name). An earlier version of this section claimed four of six families reached 100% honest handling; that test's prompt contained part of the answer.) A norm can ask a model to admit ignorance. It can't supply a fact the model doesn't have.
 
 ## 5. What We Measured
 
-Every claim in this paper is either supported below or explicitly labelled as not. Full method, tables, per-family charts and archived raw runs are on the [benchmark page](/benchmark/); all runs are committed with signed manifests.
+Every claim in this paper is either supported below or explicitly labelled as not. Full method, tables, per-family charts and archived raw runs are on the [benchmark page](https://murphysig.dev/benchmark); all runs are committed with signed manifests.
 
 | Question | Result |
 |---|---|
 | Do signatures help a model brief unfamiliar code? | **Yes.** +0.11 coverage, six families, no capability cliff, two judges agree. |
 | Is it the format or the information? | **The information.** A length-matched plain comment captures 80–94% of the gain. |
-| Does the "never fabricate" rule stop invented authors? | **Yes, where the model can follow it.** 100% honest handling on four of six families; two resist. |
+| Does the "never fabricate" rule stop invented authors? | **Not measurably.** It does get models to admit unknown history (0% to 61%). *Corrected December 2026.* |
+| Can a model name itself? | **Only if told.** 0 of 450 untold, 150 of 150 told. |
 | Does a low confidence number make a model scrutinise harder? | **No.** Signatures are read; direction does not change review behaviour. Removed from the spec. |
 | Does knowing you'll sign make the author's code better? | **No—and not worse.** Null against a matched control. It moves misses into `Open:` (68% vs 45%). |
 
@@ -163,7 +158,7 @@ The February model said *I'm not sure this is good enough; check.* The check hap
 
 The original `Context:` line told the reviewer where the guard lived. The reviewer found the half the guard missed, named the live consequence, and recorded the fix—in the file, where the next reader will find it before they find the issue tracker.
 
-**An `Open:`, half answered.** A voice adapter in Rubin, signed by the human alone:
+**An `Open:`, half answered.** A voice adapter in Rubin, signed with only a human name:
 
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0"><code>/**
  * Signed: Kev, 2026-03-23
@@ -182,7 +177,7 @@ The original `Context:` line told the reviewer where the guard lived. The review
  * <span class="sigwrap">2026-03-24 (Kev + claude-opus-4-6): Security/reliability review: Mutex serialization correct for sequential guidance. 240s timeout justified by thermal throttling math (60 tokens x 3.6s = 216s + playback). Fallback chain solid — Kokoro failure gracefully degrades to platform TTS. Pre-warm pattern eliminates cold-start latency. Clean adapter pattern. Confidence now High.</span>
  */</code></pre>
 
-The question the author knew they were ducking was half answered, with arithmetic, by a review dated the next day: the 240-second timeout is justified. The other half—can pre-warm fail silently on a low-end device?—is still open in the file today. Note the signature has no model in it: MurphySig is a convention for minds, and one of the minds is allowed to be only you.
+The question the author knew they were ducking was half answered, with arithmetic, by a review dated the next day: the 240-second timeout is justified. The other half—can pre-warm fail silently on a low-end device?—is still open in the file today. Note the signature has no model in it. You may sign alone, but this one under-credits: git shows the commit that added it was co-authored by Claude Opus 4.7. The signature and the history disagree, and only having both makes that visible.
 
 **Signing the scary line.** An entitlements file—the fifty most security-relevant lines in a macOS app, and the fifty least likely to carry a comment:
 
@@ -212,9 +207,9 @@ So "did a model touch this?" is now answered by default, at the source, without 
 
 **The watermark answers a narrower question than it sounds like.** Anthropic's own help page is careful: a detected mark means the content "may have been processed by Claude." Not who wrote it. Not whether a human directed it, or edited it since. Not why, or how sure they were. It cannot tell "Claude wrote this" from "Claude proofread this," and it cannot tell a different model's output from a human's. Detection is a presence test. Everything MurphySig records is what the presence test cannot carry.
 
-**Invisible provenance has a robustness problem; visible provenance has a discipline problem.** Anthropic says light editing probably won't strip the mark and a complete rewrite will; independent evaluation of the class reports that a single meaning-preserving paraphrase removes the large majority of detectable text watermarks. The engineering is going into survival because the mark is fighting the text. A signature survives transformation trivially—it *is* text; it goes where the file goes. Its failure is the one Section 7 measured: nobody comes back to it. Fourteen percent. Neither approach gets robustness for free; they pay for it in different currencies.
+**Invisible provenance has a robustness problem; visible provenance has a discipline problem.** Anthropic says light editing probably won't strip the mark and a complete rewrite will; independent evaluation of the class reports that a single meaning-preserving paraphrase removes the large majority of detectable text watermarks. The engineering is going into survival because the mark is fighting the text. A signature survives transformation trivially—it *is* text; it goes where the file goes. Its failure is the one Section 7 measured: nobody comes back to it. One file in five, until a commit hook began asking; [four edits in five](https://murphysig.dev/practice) since. Neither approach gets robustness for free; they pay for it in different currencies.
 
-**Detection is the floor. Disclosure is the ceiling.** MurphySig is not cryptographic. Anyone can type `Signed:` and lie. Our answer is behavioural, not mathematical: with the "never fabricate" norm in context, capable models stop inventing authors (Section 4). But an in-context norm binds the honest participant; it does nothing to the motivated liar—and the liar is exactly who the watermark exists for. Detection catches non-disclosure. Disclosure rewards the people already trying to tell the truth. You want both layers. They are not competing, and they are not even playing the same sport.
+**Detection is the floor. Disclosure is the ceiling.** MurphySig is not cryptographic. Anyone can type `Signed:` and lie. Our answer is behavioural, not mathematical: with the "never fabricate" norm in context, models more often admit what they don't know (Section 4). But an in-context norm binds the honest participant; it does nothing to the motivated liar—and the liar is exactly who the watermark exists for. Detection catches non-disclosure. Disclosure rewards the people already trying to tell the truth. You want both layers. They are not competing, and they are not even playing the same sport.
 
 The inversion worth sitting with: once every output is stamped "a machine may have been here," the stamp stops being information. Nearly everything is processed by a model now—the editor autocompletes, the agent refactors, the review bot rewrites your comment. The differentiator becomes what the minds involved chose to say on top of the stamp. A watermark marks presence. A signature records thought. This paper carries both; only one of them will tell you what we were thinking.
 
@@ -247,3 +242,5 @@ We once thought the signature taught the machine to read. It turns out it teache
 *2026-09-06 (Kev + claude-fable-5-1): Section 7 figures corrected after the audit instrument was fixed (14% → 19% reviewed; 244 → 138 drifted; one confidence downgrade → three). The argument is unchanged; the number moved toward the practice, not away from it. Confidence now 0.85, held.*
 
 *2026-10-16 (Kev + claude-opus-5-5): Section 7's quotes re-checked against git, byte for byte. Two of the four were not verbatim: the Rubin review is one line in the source and was reflowed into five, and the entitlements block was reflowed around its elision. Both are now whole line ranges written straight from `git show` (rubin 0a64b00e lines 1–16, its 375-character review soft-wrapped on the page, never split; m1k3 54714497 lines 26–36). The other two were already exact at the commits they were taken from: murphysig feecdcf8 `benchmark/src/heuristic_scorer.py` lines 6–22, and m1k3 37d43e25 `SelfQueryGate.swift` lines 22–33 (a 2026-09-10 comment sweep later edited that review in place, so it no longer matches master). Claims corrected with them: the Rubin `Open:` was half answered, not closed (the pre-warm half is still open), and the entitlements file carried three signatures at the audit, not four—nor one per sandbox hole. The Rubin dates are as recorded in the file: signature and review entered git together on 2026-04-19 (rubin b083f61). Section 6's "single sentence, added to the signing instruction" was the v0.5 line, not the tested text; it now quotes the instruction the models received (author arms.yaml at 06a6071). Confidence held at 0.85.*
+
+*2026-12-28 (Kev + claude-opus-5-6): The honesty claims in Sections 4, 5 and 8 corrected against the identity run; the Rubin signature's missing co-author stated; the September review rate given its sequel. Section 7's audit figures are the September ones and stay as measured. Confidence 0.85, held.*

@@ -21,6 +21,8 @@ results/**/*.json
 !results/honesty/runs/**
 !results/tk/runs/**
 !results/author/runs/**
+!results/identity/runs/**
+!results/practice/**
 
 # OS
 .DS_Store

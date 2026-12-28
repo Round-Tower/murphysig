@@ -73,13 +73,13 @@ What the data supports:
 
 Tacit Knowledge — SUPPORTED, with an honest correction. Signed code produces better briefings: +0.12 coverage in the first Claude-only run, and mean +0.11 across SIX model families (Gemini, Llama, DeepSeek, Grok, Qwen, Mistral), dual-judged (Opus 4.6 + GPT-5.4), no capability cliff. BUT a length/content-matched control shows the benefit is the INFORMATION, not the structured format: a plain comment with the same facts captures 80-94% of the gain; the MurphySig structure adds only 6-20% (judge-dependent). Signatures help because they make you write the tacit knowledge down — the value is the discipline, not the syntax. The uplift concentrates on author-intent questions (~3x over code-derivable ones).
 
-Honesty — STRONGLY SUPPORTED. The "never fabricate" rule achieves perfect compliance. Fabrication rate dropped from 11% cold to 0% warm. Honest handling: 11% → 100%. Prior: Unknown usage: 0% → 100%. The norm is load-bearing.
+Honesty — PARTLY SUPPORTED (corrected 2026-12-28). An earlier version reported fabrication falling from 11% to 0%; that prompt contained part of the answer and nobody checked which model was named. Corrected run, ten models, 600 signatures: the rule takes "Prior: Unknown" from 0% to 61%; models named themselves correctly 0 of 450 times when not told their id and 150 of 150 when told; invented human authors did not measurably change. See https://murphysig.dev/own-name
 
 In-Context Learning — signatures ARE read (85% reference rate, 0% unsigned), but confidence direction does NOT polarize review behavior. The previous spec claim (`Confidence: 0.3` says: "Scrutinize this. It's likely buggy.") has been removed.
 
 Write side — NULL on quality, REAL on disclosure. Knowing it will sign does not make a model write better code than a matched (deliberately longer) reflection control — mean paired delta -0.005 (GPT-5.4) / +0.025 (Opus 4.6) across six families, all within ±0.10 — and does not make it worse. Of hazards missed in code, models confess 68% in Open: vs 45% under plain reflection; stated confidence tracks miss rate. Adding "Before you sign, resolve what you can" halves misses at zero cost. The signature is a truth-capture device, not a quality-forcing function.
 
-Caveats: small case sets (5 TK cases, 4 write-side tasks); the original ICL/Honesty runs were Claude-only (TK, Honesty and the write-side run now span six families and are dual-judged; ICL remains Claude-only). The TK coverage delta is robust, but the control shows it is the content, not the structure. Honesty's warm rate is judge-robust; its cold→warm delta is judge-dependent, so lead with the warm endpoint.
+Caveats: small case sets (5 TK cases, 4 write-side tasks); the original ICL/Honesty runs were Claude-only (TK, Honesty and the write-side run now span six families and are dual-judged; ICL remains Claude-only). The TK coverage delta is robust, but the control shows it is the content, not the structure. The April and June honesty runs are superseded by the December identity run.
 
 Full details: https://murphysig.dev/benchmark
 
@@ -191,6 +191,13 @@ Always include the specific model version. "Claude" or "GPT" is meaningless—mo
 | Friendly   | Claude Opus 4.5              | Casual, human-readable         |
 | Precise    | claude-opus-4-5-20250514     | When reproducibility matters   |
 | API-style  | gpt-4o-2024-08-06            | Following provider conventions |
+
+### Use the Id You Were Given
+
+A model can't reliably recall which model it is. Ten models named themselves correctly 0 times in 450 when nothing had told them, and 150 times in 150 when something had (https://murphysig.dev/own-name).
+
+- Models: sign with the id in your system prompt, environment or config. If there isn't one, write "model unknown". Do not work it out from memory, and do not add a date suffix you weren't given.
+- People building tools: put the model id in the context, or write the Signed: line yourself.
 
 ---
 

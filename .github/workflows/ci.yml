@@ -52,6 +52,18 @@ jobs:
           node-version: 20
       - run: node --test scripts/*.test.mjs
 
+  shell:
+    # The CLI, the curl | bash installer, and the audit behind the site's numbers.
+    name: cli + audit (bash, unittest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: for t in tests/*.sh; do echo "== $t"; bash "$t" || exit 1; done
+      - run: python -m unittest discover -s scripts -p 'test_sig_audit.py'
+
   hero:
     # The README banner (assets/hero.svg) and its generator: GitHub-safe, says only
     # what the README says, and the signature it quotes is verbatim from its file and

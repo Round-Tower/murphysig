@@ -41,6 +41,7 @@ Two empirically load-bearing levers the spec currently under-exploits:
 1. **In-context norms change AI behavior.** Honesty result: `.murphysig`
    "never fabricate" took fabrication 11%→0% and `Prior: Unknown` 0%→100%. The
    `.murphysig` file is a *behavioral contract*, and it provably works.
+   *(Withdrawn 2026-12-28: that prompt leaked the answer. See /own-name.)*
 2. **Externalizing tacit knowledge transfers it.** TK result: +0.11 across six
    families, concentrated on the *author-intent* axis (≈3× the code-derivable
    axis). Writing the "why / unsure" down moves it to the next mind.

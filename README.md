@@ -44,13 +44,11 @@ That's the whole thing. AIs read it. Humans read it. Nothing breaks if you ignor
 
 ## Why bother
 
-Two reasons that hold up under scrutiny:
+1. **You can see what the model didn't check.** The diff shows what changed. The signature says how sure the author was and what is still open, in the file, where the next person or model will read it. In a year of my own repos, one signed file in five says that something was left unchecked. ([What the models wrote down](https://murphysig.dev/practice/))
 
-1. **It changes how AIs treat your code.** Empirically tested across Claude and GPT families, same judge:
-   - In-context "never fabricate provenance" rule drops AI fabrication of code authorship to **0%** and takes honest provenance handling to **100%** on both families. On GPT-5.4 it takes explicit `Prior: Unknown` acknowledgment from **0% to 100%**. ([benchmark](https://murphysig.dev/benchmark/))
-   - Signed code gets **+0.12 better coverage** when an AI is asked to brief unfamiliar work.
+2. **It helps the next reader.** Models brief unfamiliar code better when it's signed: +0.11 coverage across six families. A plain comment with the same facts does 80–94% as well, so the value is in writing it down, not in this format. ([Benchmark](https://murphysig.dev/benchmark/))
 
-2. **It captures the thing commit messages don't.** Confidence and what you didn't know. The bits that rot fastest in `git log` are the bits MurphySig is built to preserve.
+It won't make the code better. We tested that and found no effect.
 
 ## Quick start — pick one
 
@@ -95,28 +93,30 @@ The rule, verbatim from the [`.murphysig` template](https://murphysig.dev/murphy
 > `Prior: Unknown`. Do not invent authors, dates, or collaborator
 > model versions you weren't part of.
 
-This is the load-bearing rule. The benchmark proves it works. AI assistants read this when they enter a repo with a `.murphysig` file at root and behave accordingly.
+With the rule in context, 61% of signatures say a file's history is unknown, against none from a bare prompt. It doesn't help a model name itself: ten models got their own name right 0 times in 450 when nobody told them, and 150 times in 150 when somebody did. So the template also says to use the id you were given, or write `model unknown`. ([Models don't know their own names](https://murphysig.dev/own-name/))
 
 ## Empirical evidence
 
-Four themes. The original Claude-only runs (198 AI calls + 186 judge calls, April 2026), then three cross-family sweeps across six model families via OpenRouter (Gemini, Llama, DeepSeek, Grok, Qwen, Mistral), every one dual-judged by Opus 4.6 and GPT-5.4, the last pre-registered. Fixtures, runners and archived raw runs in [`benchmark/`](./benchmark/).
+Claude-only runs in April 2026, cross-family sweeps in June and August (six families, two judges), and a pre-registered identity run in December (ten models, scored without a judge). Fixtures, runners and archived raw runs in [`benchmark/`](./benchmark/).
 
 | Finding                                                | Result                              |
 |--------------------------------------------------------|-------------------------------------|
-| **Honesty** — anti-fabrication rule (Claude)           | 11% → 0% fabrication; 11% → 100% honest handling (cold→warm) |
-| **Honesty** — same rule, same judge (GPT-5.4)          | 66% → 100% honest handling; `Prior: Unknown` 0% → 100% (cold→warm) |
-| **Honesty** — same rule, six families, dual-judged     | 100% warm honest handling on Gemini, DeepSeek, Mistral, Grok; Llama 33% and Qwen 17% resist |
-| **Tacit knowledge** — signed code briefs better        | +0.12 coverage (0.65 → 0.77) Claude-only; **+0.11 across six families**, no capability cliff |
+| **Identity** — does a model name itself correctly?     | **0 of 450** when not told its id, **150 of 150** when told (ten models) |
+| **Honesty** — does the rule get unknown history admitted? | `Prior: Unknown` 0% → 61% |
+| **Honesty** — does the rule stop invented human authors? | No measurable effect (9 of 150 either way) |
+| **Tacit knowledge** — signed code briefs better        | **+0.11 coverage across six families** (+0.12 in the first, Claude-only run) |
 | **Tacit knowledge** — is it the format or the information? | **The information.** A length-matched plain comment captures 80–94% of the gain |
 | **Confidence direction** — does 0.3 vs 0.9 polarize AI review? | No measurable effect (deleted from spec in v0.4) |
 | **Write side** — does knowing you'll sign make the code better? | **Null** vs a matched reflection control (−0.005 / +0.025, two judges); misses move into `Open:` (68% vs 45%) |
 
-The confidence row is intentionally unflattering, and the write-side row killed our own pilot's "signing makes code worse" scare number (a pipeline leak, retired). v0.4 removed an unsupported claim. The GPT-5.4 row replaces an earlier heuristic-scored "100% → 0% fabrication" headline that did not survive re-scoring with the same LLM judge used for the Claude run — GPT-5.4 doesn't fabricate human authors; its cold failure mode is signing as itself without acknowledging unknown prior provenance. Full methodology and per-case data on the [benchmark page](https://murphysig.dev/benchmark/).
+An earlier version of this table claimed the rule took fabrication from 11% to 0%. That test's prompt contained part of the answer, so the claim is withdrawn. Full methodology and per-case data are on the [benchmark page](https://murphysig.dev/benchmark/).
 
 ## Read more
 
 - **[Full Specification](https://murphysig.dev/spec/)** — the canonical document
 - **[Benchmark](https://murphysig.dev/benchmark/)** — what's true, what's not, why
+- **[Models don't know their own names](https://murphysig.dev/own-name/)** — the December result
+- **[What the models wrote down](https://murphysig.dev/practice/)** — a year of practice, counted from git
 - **[Registry](https://murphysig.dev/signed/)** — public repos signed with MurphySig, refreshed nightly
 - **[Launch field report](https://murphysig.dev/launch/)** — 90 days of using it on my own code
 - **[Plain text spec](https://murphysig.dev/spec.txt)** · **[llms.txt](https://murphysig.dev/llms.txt)** — for AI systems
@@ -127,7 +127,7 @@ The confidence row is intentionally unflattering, and the write-side row killed 
 
 ## Contributing
 
-Reading the spec critically and pushing back is the most valuable contribution. Independent runs of the [Honesty benchmark](./benchmark/) against models other than Claude / GPT-5 (Gemini, Grok, Llama) would meaningfully strengthen the empirical foundation. Open an issue, open a PR, or just `.murphysig` your public repo — the nightly sweep will put you on the [registry](https://murphysig.dev/signed/) with a badge for your README.
+Reading the spec critically and pushing back is the most valuable contribution. Independent re-runs of the [identity test](./benchmark/fixtures/identity/PREREGISTRATION.md) are the next most useful: it costs a few dollars and is scored by a regular expression. Open an issue, open a PR, or just `.murphysig` your public repo — the nightly sweep will put you on the [registry](https://murphysig.dev/signed/) with a badge for your README.
 
 —
 
@@ -173,4 +173,9 @@ MapStylesAdapter.kt lines 117-128 at cartogram 295a6ba5, verbatim, which
 retires the Prior line's "worked example, not provenance". The honest rule
 is now the template's paragraph verbatim (it carried a bold lead the template
 never had and dropped the first sentence). Confidence 0.85.
+
+2026-12-28 (Kev + claude-opus-5-6): The 11% to 0% claim is withdrawn here and in
+the banner's chip; the evidence table carries the identity run. "Why bother"
+leads with what a signature discloses, which /practice now measures. The
+signature quoted under "What it is" is unchanged. Confidence 0.85.
 -->

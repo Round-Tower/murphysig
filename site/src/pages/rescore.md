@@ -6,6 +6,8 @@ date: 2026-06-09
 description: I held my benchmark's most quotable number back for a relaunch — AI fabrication of code authorship dropping from 100% to 0% on GPT-5.4. Before posting it, I re-scored the data with the same judge as the original study. The number didn't survive. Here's what did.
 ---
 
+> **Correction, 28 December 2026.** This post re-scored one half of a flawed test. It also says Claude signed as "John" and "ACME Corp."; no response in the data did. The 11% → 0% result does not hold up: the prompt contained part of the answer, and nobody checked which model was named. The corrected run is in [Models don't know their own names](/own-name/). The post below is as published.
+
 *A field note about a number I almost posted.*
 
 ---
@@ -81,3 +83,5 @@ night), the warm rule (the fixture's text, where a paraphrase sat in quotation m
 (its capital E and its own full stop). Open: the "Model families fail differently" paragraph gives "John" and
 "ACME Corp." as names Claude signed; no cold Claude response did, and GPT-5.4 mostly signed `ChatGPT + GPT-5`.
 That needs a corrected claim, not a corrected quote.*
+
+*2026-12-28 (Kev + claude-opus-5-6): Correction note added at the top. Body unchanged.*
