@@ -41,7 +41,8 @@
  *
  * Review: Kev + claude-opus-5-6, 2026-12-28 — the Dataset schema drops the
  * retired 11% / 0% and warm-rate rows for the identity run's two results;
- * /own-name and /practice use the BlogPosting branch. Confidence 0.85.
+ * /own-name and /practice use the BlogPosting branch. Later the same day, the
+ * redesign: plain header, a readable date, `updated` when a page has changed. Confidence 0.85.
  */
 
 import ArtLayout from './ArtLayout.astro';
@@ -49,6 +50,7 @@ import { ROUND_TOWER_ID, roundTower } from '../lib/schema.mjs';
 
 const { frontmatter } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
+const shown = new Date(frontmatter.updated ?? frontmatter.date).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const canonical = `https://murphysig.dev${Astro.url.pathname}`;
 
 const KEVIN = { "@type": "Person", "@id": "https://murphysig.dev/#kevin", "name": "Kevin Murphy", "url": "https://murphysig.dev/about/" };
@@ -153,10 +155,10 @@ if (path === '/spec') {
     schemaJson={schemaJson}
     ogType={frontmatter.ogType}
 >
-    <header class="mb-16 border-b border-neutral-200 pb-8">
-        <h1 class="text-4xl md:text-5xl font-serif mb-4">{frontmatter.title}</h1>
-        <p class="font-mono text-sm text-neutral-500">
-            Version: {frontmatter.version} &bull; Last updated: {String(frontmatter.date).slice(0, 10)}
+    <header class="mb-10">
+        <h1 class="text-4xl md:text-6xl mb-4">{frontmatter.title}</h1>
+        <p class="text-neutral-600">
+            {path === '/spec' || path === '/whitepaper' ? `Version ${frontmatter.version}, ` : ''}{shown}
         </p>
     </header>
 

@@ -876,7 +876,8 @@ Review: Kev + claude-fable-5-1, 2026-09-06 (later) — audit re-run bullet.
   admitting something unchecked. A 40-entry read says "Review:" mostly means change note, not second opinion.
 - **Outside use:** one developer, 29 public repos, declared 2026-10-26; no signed files in the six cloned.
 - **HN:** guidelines now say no generated or AI-edited text in posts or comments. The v3 draft can't be posted. Kev writes it.
-- **Open:** filler rate since the hook; does an agent told its id keep using it late in a long session; og-image still says v0.3.3.
+- **Redesign, same day (feat/redesign):** Kev cleared the pages being in Claude's voice and quoting private repos' signatures. New theme, header nav, homepage built from eight pulled signatures, plain-English opening on /benchmark, new social card.
+- **Open:** filler rate since the hook; does an agent told its id keep using it late in a long session; README hero still wears the old cream-and-serif look.
 
 <!--
 Signed: Kev + claude-opus-5-6, 2026-12-28

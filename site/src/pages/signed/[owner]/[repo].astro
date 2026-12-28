@@ -15,6 +15,8 @@
  * 2026-09-05 (Kev + claude-fable-5-1): Both pre blocks wrapped in the sigblock
  * container so the signature scales to the viewport instead of wrapping
  * mid-word (c8f7ba6, tonight). Confidence now 0.8, held.
+ *
+ * 2026-12-28 (Kev + claude-opus-5-6): Labels and separators follow the redesign.
  */
 
 import ArtLayout from '../../../layouts/ArtLayout.astro';
@@ -48,7 +50,7 @@ const schema = {
   schemaJson={schema}
 >
   <header class="mb-12 md:mb-16">
-    <div class="font-mono text-xs text-neutral-500 uppercase tracking-widest mb-4">
+    <div class="text-neutral-600 mb-4">
       <a href="/signed/" class="hover:text-black transition-colors">registry</a> / signed
     </div>
     <h1 class="text-4xl md:text-6xl font-serif leading-[0.95] tracking-tight mb-6 break-words">
@@ -56,10 +58,10 @@ const schema = {
     </h1>
     <p class="font-mono text-sm text-neutral-600">
       {entry.author ?? 'author unknown'}
-      <span class="text-neutral-300 mx-2">·</span>
+      ,
       {entry.version ?? 'version unknown'}
       {entry.initialized && (
-        <><span class="text-neutral-300 mx-2">·</span>signed since {entry.initialized}</>
+        <>, signed since {entry.initialized}</>
       )}
     </p>
     <p class="mt-6">
@@ -68,18 +70,18 @@ const schema = {
   </header>
 
   <section class="mb-12">
-    <h2 class="text-xl font-sans font-medium mb-4 tracking-wide text-neutral-900 uppercase text-xs">The declaration</h2>
-    <div class="sigblock bg-gray-50 border border-neutral-200 p-6 rounded-sm"><pre>{entry.declaration}</pre></div>
+    <h2 class="text-2xl font-bold mb-4">The declaration</h2>
+    <div class="sigblock bg-gray-50 p-6"><pre>{entry.declaration}</pre></div>
   </section>
 
   <section class="mb-12">
-    <h2 class="text-xl font-sans font-medium mb-4 tracking-wide text-neutral-900 uppercase text-xs">Badge for your README</h2>
-    <div class="sigblock bg-gray-50 border border-neutral-200 p-6 rounded-sm"><pre>{snippet}</pre></div>
+    <h2 class="text-2xl font-bold mb-4">Badge for your README</h2>
+    <div class="sigblock bg-gray-50 p-6"><pre>{snippet}</pre></div>
   </section>
 
   <section class="font-serif text-lg">
     <a href={entry.html_url} class="underline decoration-neutral-300 hover:decoration-black transition-colors">
-      View {entry.full_name} on GitHub →
+      View {entry.full_name} on GitHub
     </a>
   </section>
 </ArtLayout>

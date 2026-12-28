@@ -1,45 +1,60 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-:root {
-  --color-paper: #fbfaf8;
-  --color-ink: #1a1a1a;
-  --color-void: #09090b;
-  --color-starlight: #e4e4e7;
-  --color-accent: #a1a1aa;
-
-  --font-serif: "Instrument Serif", serif;
-  --font-sans: "Inter Tight", "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+/* ═══════════════════════════════════════════════════════════════
+   Signed: Kev + claude-opus-5-6, 2026-12-28, Confidence 0.8
+   Prior: the "printed manifesto" theme (cream, Instrument Serif), in git
+   Context: Blue biro on cool white, and one yellow highlighter. Yellow is
+   reserved for a signature admitting what wasn't checked; it is never
+   decoration. One type family, Atkinson Hyperlegible, because it was drawn
+   to be told apart letter by letter and Kev and many readers are dyslexic.
+   The Tailwind greys are remapped here so older pages follow the theme.
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-serif: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --color-black: #16245c;
+  --color-gray-50: #ebf0fb;
+  --color-gray-100: #ebf0fb;
+  --color-neutral-200: #cdd6ec;
+  --color-neutral-300: #a9b5d6;
+  --color-neutral-400: #5c6a94;
+  --color-neutral-500: #4f5c86;
+  --color-neutral-600: #42507c;
+  --color-neutral-700: #2c3a6c;
+  --color-neutral-800: #1f2d63;
+  --color-neutral-900: #16245c;
 }
 
-@theme {
-  --font-serif: "Instrument Serif", serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --color-paper: var(--color-paper);
-  --color-ink: var(--color-ink);
+:root {
+  --color-paper: #fafbff;
+  --color-ink: #16245c;
+  --panel: #ebf0fb;
+  --line: #cdd6ec;
+  --soft: #4f5c86;
+  --marker: #ffe94a;
 }
 
 html {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 106.25%;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   PAPER GRAIN — subtle noise overlay for warmth & depth.
-   Inline SVG noise filter, fixed to viewport, non-interactive.
-   Invisible to the casual eye; felt when compared side-by-side.
-   ═══════════════════════════════════════════════════════════════ */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+mark {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 86%;
+  color: inherit;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Keep content above the grain overlay */
@@ -63,40 +78,38 @@ footer {
 
 .figure-hero-number {
   font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-size: clamp(3rem, 8vw, 4.75rem);
+  white-space: nowrap;
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: var(--color-ink);
   display: inline-flex;
   align-items: baseline;
   gap: 0.15em;
-  font-weight: 400;
+  font-weight: 800;
 }
 
 .figure-hero-number .secondary {
-  color: #c4c3bf;
+  color: #a9b5d6;
 }
 
 .figure-hero-number .arrow {
   font-family: var(--font-serif);
   font-style: italic;
-  color: #a1a1aa;
+  color: #42507c;
   margin: 0 0.1em;
   font-size: 0.6em;
   transform: translateY(-0.1em);
 }
 
 .figure-hero-caption {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #737373;
+  font-size: 1rem;
+  color: #42507c;
   margin-top: 1.25rem;
 }
 
 .figure-hero-caption em {
-  font-style: italic;
+  font-style: normal;
   color: var(--color-ink);
 }
 
@@ -107,8 +120,8 @@ footer {
   gap: 2.5rem;
   margin: 3em 0;
   padding: 2em 0;
-  border-top: 1px solid #e5e5e5;
-  border-bottom: 1px solid #e5e5e5;
+  border-top: 1px solid #cdd6ec;
+  border-bottom: 1px solid #cdd6ec;
 }
 
 @media (min-width: 640px) {
@@ -117,7 +130,7 @@ footer {
     gap: 3rem;
   }
   .figure-hero-pair > * + * {
-    border-left: 1px solid #e5e5e5;
+    border-left: 1px solid #cdd6ec;
     padding-left: 3rem;
   }
 }
@@ -141,14 +154,14 @@ footer {
    reduced-motion readers get the final rendered state.
    ═══════════════════════════════════════════════════════════════ */
 .mviz {
-  --mviz-ink: #1a1a1a;
-  --mviz-stone: #78716c;
-  --mviz-conn: #d6d3cd;
-  --mviz-track: #f1efeb;
-  --mviz-grid: #e7e5e1;
-  --mviz-muted: #737373;
+  --mviz-ink: var(--color-ink);
+  --mviz-stone: #6b79a6;
+  --mviz-conn: #a9b5d6;
+  --mviz-track: #ebf0fb;
+  --mviz-grid: #cdd6ec;
+  --mviz-muted: #42507c;
   margin: 2.75em 0 3em;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -166,9 +179,7 @@ footer {
 }
 
 .mviz-title {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 0.9rem;
   color: var(--color-ink);
   font-weight: 500;
 }
@@ -176,9 +187,8 @@ footer {
 .mviz-legend {
   display: flex;
   gap: 1.25em;
-  font-size: 0.68rem;
+  font-size: 0.85rem;
   color: var(--mviz-muted);
-  letter-spacing: 0.04em;
 }
 
 .mviz-key {
@@ -223,25 +233,22 @@ footer {
 }
 
 .mviz-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.9rem;
   color: var(--mviz-muted);
   text-align: right;
 }
 
 .mviz-value {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--color-ink);
   font-weight: 500;
 }
 
 .mviz-flag {
   grid-column: 2 / -1;
-  font-size: 0.66rem;
+  font-size: 0.85rem;
   font-style: italic;
   color: var(--mviz-muted);
-  letter-spacing: 0.03em;
   margin-top: -0.15em;
   padding-bottom: 0.2em;
 }
@@ -321,9 +328,8 @@ footer {
   display: flex;
   justify-content: space-between;
   margin-top: 0.6em;
-  font-size: 0.62rem;
-  color: #a8a29e;
-  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  color: #42507c;
 }
 
 .mviz-dumbbell .mviz-axis,
@@ -395,20 +401,18 @@ footer {
 }
 
 .mviz-seg-label {
-  font-size: 0.66rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--color-paper);
   padding-left: 0.9em;
   white-space: nowrap;
-  letter-spacing: 0.05em;
 }
 
 .mviz-note {
   margin-top: 1.4em;
-  font-size: 0.7rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   color: var(--mviz-muted);
-  letter-spacing: 0.03em;
 }
 
 .mviz-note em {
@@ -431,9 +435,8 @@ footer {
   background: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
   padding: 0.45em 0.7em;
   border-radius: 4px;
   white-space: nowrap;
@@ -502,7 +505,8 @@ footer {
 /* Typography Scale for the Art Piece */
 h1 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
@@ -510,45 +514,6 @@ h1 {
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   PAGE-LOAD CHOREOGRAPHY
-   One orchestrated entrance per page — staggered settle animation
-   that feels like ink meeting paper. Respects prefers-reduced-motion.
-   ═══════════════════════════════════════════════════════════════ */
-@media (prefers-reduced-motion: no-preference) {
-  main > *,
-  main > section > * {
-    animation: settle 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  main > *:nth-child(1),
-  main > section > *:nth-child(1) {
-    animation-delay: 0.05s;
-  }
-  main > *:nth-child(2),
-  main > section > *:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-  main > *:nth-child(3),
-  main > section > *:nth-child(3) {
-    animation-delay: 0.25s;
-  }
-  main > *:nth-child(n + 4),
-  main > section > *:nth-child(n + 4) {
-    animation-delay: 0.35s;
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -562,12 +527,12 @@ body {
   --tw-prose-headings: var(--color-ink);
   --tw-prose-links: var(--color-ink);
   --tw-prose-bold: var(--color-ink);
-  --tw-prose-quotes: #525252;
-  --tw-prose-quote-borders: #d4d4d4;
+  --tw-prose-quotes: #42507c;
+  --tw-prose-quote-borders: #cdd6ec;
   --tw-prose-code: var(--color-ink);
-  --tw-prose-pre-bg: #fafaf9;
-  --tw-prose-th-borders: #d4d4d4;
-  --tw-prose-td-borders: #e5e5e5;
+  --tw-prose-pre-bg: #ebf0fb;
+  --tw-prose-th-borders: #cdd6ec;
+  --tw-prose-td-borders: #cdd6ec;
 }
 
 /* Generous line-height for body text */
@@ -587,7 +552,7 @@ body {
   margin-top: 2.5em;
   margin-bottom: 1em;
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -595,7 +560,7 @@ body {
   margin-top: 2em;
   margin-bottom: 0.75em;
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 700;
 }
 
 /* Lists with proper spacing */
@@ -629,12 +594,12 @@ body {
 /* Blockquotes - elegant and distinct */
 .prose blockquote {
   font-family: var(--font-serif);
-  font-style: italic;
-  border-left: 3px solid #d4d4d4;
+  font-style: normal;
+  border-left: 3px solid #cdd6ec;
   padding-left: 1.5em;
   margin-top: 1.5em;
   margin-bottom: 1.5em;
-  color: #525252;
+  color: #42507c;
 }
 
 .prose blockquote p {
@@ -645,7 +610,7 @@ body {
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background-color: #f5f5f4;
+  background-color: #ebf0fb;
   padding: 0.2em 0.4em;
   border-radius: 0.25em;
   font-weight: 400;
@@ -683,8 +648,8 @@ body {
   line-height: 1.7;
   white-space: pre;
   tab-size: 4;
-  background-color: #fafaf9;
-  border: 1px solid #e5e5e5;
+  background-color: #ebf0fb;
+  border: 1px solid #cdd6ec;
   border-radius: 0.375rem;
   padding: 1.25em 1.5em;
   margin-top: 1.5em;
@@ -758,15 +723,12 @@ body {
 }
 
 .prose th {
-  font-family: var(--font-mono);
-  font-size: 0.72em;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.9em;
+  font-weight: 700;
   text-align: left;
   padding: 0.75em 1em 0.6em 0;
   vertical-align: bottom;
-  color: #525252;
+  color: #42507c;
 }
 
 .prose th:last-child,
@@ -781,7 +743,7 @@ body {
 }
 
 .prose tbody tr {
-  border-bottom: 1px solid #ecebe7;
+  border-bottom: 1px solid #cdd6ec;
 }
 
 .prose tbody tr:last-child {
@@ -789,13 +751,13 @@ body {
 }
 
 .prose tbody tr:nth-child(even) {
-  background-color: rgba(26, 26, 26, 0.015);
+  background-color: transparent;
 }
 
 /* Horizontal rules - subtle section breaks */
 .prose hr {
   border: none;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #cdd6ec;
   margin-top: 3em;
   margin-bottom: 3em;
 }
@@ -810,7 +772,7 @@ body {
 .prose a {
   color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: #a1a1aa;
+  text-decoration-color: #42507c;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s;
 }
@@ -824,97 +786,246 @@ body {
   font-style: italic;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   HOMEPAGE — anatomy, ledger, findings.
-   Signed: Kev + claude-opus-5-6, 2026-12-28, Confidence 0.8, Prior: Unknown
-   (signs only this block). Body text is ink, not grey, and at least 1.2rem:
-   Instrument Serif has a small x-height and the page is read by dyslexic people.
-   ═══════════════════════════════════════════════════════════════ */
-.home-h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-bottom: 1.25rem;
+
+/* Prose pages: a reading measure, and no long italics. The signatures at the
+   foot of each page are written in *italics*; set them upright and quieter. */
+.prose {
+  max-width: 42rem;
 }
-.home-prose {
-  font-size: 1.125rem;
-  line-height: 1.75;
-  max-width: 40rem;
+.prose pre {
+  background-color: var(--panel) !important;
+  color: var(--color-ink) !important;
+  border: 0;
 }
-.home-prose p + p,
-.home-prose dl + p {
-  margin-top: 1.1rem;
+.prose hr:last-of-type ~ p em {
+  font-style: normal;
 }
-.home-prose a {
+.prose hr:last-of-type ~ p {
+  font-size: 0.92em;
+  color: var(--color-neutral-600);
+}
+
+/* Editors grey comments out. Here the comment is the point. */
+.prose pre span[style*="#66707B"] {
+  color: var(--color-ink) !important;
+  font-weight: 600;
+}
+
+/* Header */
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 2rem;
+  max-width: 75rem; /* the 72rem column plus its side padding */
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.site-head .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-right: auto;
+}
+.site-head .brand svg {
+  width: 2rem;
+  height: 2rem;
+}
+.site-head nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.site-head nav a {
+  padding: 0.35rem 0;
+  text-decoration: underline transparent;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.site-head nav a:hover,
+.site-head nav a[aria-current="page"] {
+  text-decoration-color: currentColor;
+}
+
+/* A signature, set to be read */
+.note {
+  background: var(--panel);
+  padding: 1.4rem 1.5rem 1.2rem;
+}
+.note figcaption {
+  color: var(--color-neutral-600);
+  margin-bottom: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.note figcaption strong {
+  display: block;
+  color: var(--color-ink);
+}
+.note blockquote p {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.note blockquote p + p {
+  margin-top: 0.45rem;
+}
+.note-where {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+.note-where a {
   text-decoration: underline;
-  text-decoration-color: #a1a1aa;
   text-underline-offset: 3px;
 }
-.home-prose a:hover {
-  text-decoration-color: var(--color-ink);
-}
 
-.anatomy {
-  border-top: 2px solid var(--color-ink);
-  border-bottom: 2px solid var(--color-ink);
+/* Home */
+.home {
+  max-width: 72rem;
+  margin: 0 auto;
 }
-.anatomy-row {
+.home h1 {
+  font-size: clamp(2.6rem, 7.2vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+}
+.home h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+  max-width: 24ch;
+}
+.home .text {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  max-width: 38rem;
+}
+.home .text p + p {
+  margin-top: 1rem;
+}
+.home .text a,
+.home .more a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.home section {
+  margin-top: clamp(4.5rem, 10vw, 8rem);
+}
+.hero {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.15rem 1.5rem;
-  padding: 0.8rem 0;
+  gap: 2.5rem 4rem;
+  align-items: end;
 }
-.anatomy-row + .anatomy-row {
-  border-top: 1px solid #e5e5e5;
+.hero .lede {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  max-width: 34rem;
+  margin-top: 1.75rem;
 }
-.anatomy-row code {
-  font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 3.2vw, 0.95rem);
+.notes {
+  columns: 1;
+  column-gap: 1.5rem;
+  margin-top: 1.75rem;
 }
-.anatomy-row span {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.2rem;
+.notes .note {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+.only {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.only input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--color-ink);
+}
+.wall .note blockquote,
+.wall .note figcaption,
+.wall .note-where {
+  transition: color 0.25s;
+}
+.wall mark {
+  color: var(--color-ink);
+}
+.wall:has(#only:checked) .note blockquote,
+.wall:has(#only:checked) .note-where {
+  color: #b9c4e0;
+}
+.notes + .text {
+  margin-top: 1.75rem;
+}
+.pair {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+.answers {
+  display: grid;
+  gap: 2.25rem 4rem;
+  margin-top: 0.5rem;
+}
+.answers h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
   line-height: 1.3;
-  color: #57534e;
+  margin-bottom: 0.4rem;
 }
-@media (min-width: 720px) {
-  .anatomy-row {
-    grid-template-columns: 1fr 13rem;
-    align-items: baseline;
-  }
+.fields {
+  max-width: 44rem;
 }
-
-.ledger {
-  margin: 1.5rem 0;
-  border-top: 1px solid var(--color-ink);
-}
-.ledger > div {
-  display: grid;
-  grid-template-columns: 1fr;
+.fields > div {
   padding: 0.9rem 0;
-  border-bottom: 1px solid #e5e5e5;
 }
-.ledger dt {
-  font-family: var(--font-serif);
-  font-size: 2.2rem;
-  line-height: 1.1;
-  font-variant-numeric: lining-nums;
+.fields dt {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
-@media (min-width: 560px) {
-  .ledger > div {
-    grid-template-columns: 12.5rem 1fr;
-    align-items: baseline;
-    gap: 1.5rem;
+.fields dd {
+  color: var(--color-neutral-600);
+  margin-top: 0.15rem;
+}
+.cmd {
+  display: block;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  max-width: 38rem;
+  overflow-x: auto;
+}
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .notes {
+    columns: 2;
+  }
+  .pair,
+  .answers {
+    grid-template-columns: 1fr 1fr;
   }
 }
-
-.findings li + li {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid #e5e5e5;
+/* The one moving thing: the pen goes over the line once, on arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero mark {
+    animation: pen 0.9s 0.5s ease-out backwards;
+  }
 }
-.findings strong {
-  font-weight: 600;
+@keyframes pen {
+  from {
+    background-size: 0% 86%;
+  }
 }

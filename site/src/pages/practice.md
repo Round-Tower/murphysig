@@ -24,9 +24,15 @@ When a model finishes a task, most of what it knew disappears: what it tried, wh
 
 ## They say what they didn't check
 
-This is the most useful part. In 737 files, a signature or review says that something is untested, unmeasured, or still needs a look on a real device.
+This is the most useful part. In 737 files, a signature or review says that something is untested, unmeasured, or still needs a look on a real device. Some of them, word for word:
 
-[EgressDisclosure.swift](https://github.com/Round-Tower/M1K3/blob/a0b8775560a1e77fd496de11c21bf3089d877676/macos/Sources/M1K3Chat/EgressDisclosure.swift#L39-L58) in M1K3 is a good one to read. It decides what the app says when you ask whether your data leaves your device. In November a model fixed a bug there and noted that it had *not* reproduced the bug on the Mac and had *not* measured the fix on a phone. Three weeks later a different model changed the behaviour again, measured it, and recorded that the opening line got much better while the overall score got slightly worse.
+- A game's hit markers: "nobody has been hit with it up."
+- Its street lamps: "a guess at an Irish village; poles may stand in a hedge"
+- A reading app's cut-off for "nearly there": "it wants real learner data (or Kev's eye) to confirm."
+
+They're quoted in full on [the home page](/).
+
+[EgressDisclosure.swift](https://github.com/Round-Tower/M1K3/blob/a0b8775560a1e77fd496de11c21bf3089d877676/macos/Sources/M1K3Chat/EgressDisclosure.swift#L39-L58) in M1K3 is the one to read if you only read one, because it's public. It decides what the app says when you ask whether your data leaves your device. In November a model fixed a bug there and noted that it had *not* reproduced the bug on the Mac and had *not* measured the fix on a phone. Three weeks later a different model changed the behaviour again, measured it, and recorded that the opening line got much better while the overall score got slightly worse.
 
 A passing build shows none of that.
 
@@ -51,7 +57,7 @@ Later entries don't only raise the score. Counting every review, same model or n
 
 ## What this doesn't show
 
-**"Review" is a generous word.** I read 40 of the cross-model entries, picked at random. Nearly all were change notes: what I changed, and why. Roughly a third also named something wrong with what was there before. None was a second opinion from a model that hadn't touched the file.
+**"Review" is a generous word.** I read 40 of the cross-model entries, picked at random. Nearly all were change notes: what changed, and why. Roughly a third also named something wrong with what was there before. None was a second opinion from a model that hadn't touched the file.
 
 **It isn't the model's real reasoning.** A signature is what the model chose to say. Anthropic [tested this with reasoning models](https://www.anthropic.com/research/reasoning-models-dont-say-think) and found that Claude 3.7 Sonnet mentioned a hint it had used only 25% of the time. So treat a signature as a claim. What makes it useful is that it sits next to the code, where the next reader can check it.
 
