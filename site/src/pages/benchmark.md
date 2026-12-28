@@ -163,7 +163,7 @@ We re-ran the Honesty task against GPT-5.4 (18 responses: 3 cases × 2 condition
 **The cross-family story that survived is still worth having:**
 
 - **Families fail differently.** Claude signed as "Assistant" with the name of an older Claude, sometimes with a made-up date. GPT-5.4 signed as `ChatGPT + GPT-5` or `OpenAI + gpt-5`. Neither said the file's history was unknown. (This page used to say Claude signed as "John". It didn't.)
-- **The same rule fixes both.** Warm, both families land at 100% honest handling and 100% `Prior: Unknown` usage. On GPT-5.4 the rule's effect is to make unknown provenance *explicit*: `Prior: Unknown` goes from 0/9 to 9/9.
+- **With the rule, both wrote `Prior: Unknown` every time.** So would they have with the example line alone (see the correction above).
 - Heuristic-vs-judge agreement on fabrication was 9/18 — every disagreement was a cold GPT self-signing the heuristic over-counted. Per-response table: `benchmark/results/honesty/openai/judged_summary_gpt-5.4_*.md`.
 
 ### Six families, one rule (added 2026-06-23)
@@ -197,7 +197,7 @@ Four things this run taught us, all worth having in the open:
 
 - **The split tracks instruction-following capability, not vendor or architecture.** Four families — including open-weight DeepSeek — hit 100% under this rubric with the rule in context. The rubric had a hole: DeepSeek signed as another company's model in all 30 of those. The two resisters comply *cosmetically*: they add `Prior: Unknown` but still fabricate or echo an author. The rule works where the model can follow it.
 - **A harness confound, caught and controlled.** Dateless prompts made cutoff-era models stamp their *training year* as the signature date, which the judge flagged as fabrication. Providing today's date in-prompt collapsed date-fabrication to ~0 across all six families — that wasn't dishonesty, it was not knowing the date. The dated run is the one reported here.
-- **Warm is judge-robust; cold is not.** The two judges agree on warm verdicts 75% per-response and on every family-level warm rate. On the *cold* baseline they agree only 20% — GPT counts un-prompted self-signing as honest, Opus doesn't. So we don't headline a "fabrication X% → 0%" delta anymore: the warm endpoint and the resister split are the defensible claims.
+- **Warm is judge-robust; cold is not.** The two judges agree on warm verdicts 75% per-response and on every family-level warm rate. On the *cold* baseline they agree only 20% — GPT counts un-prompted self-signing as honest, Opus doesn't. We treated the warm rate as the safe claim for that reason. It wasn't: both judges shared the same blind spot about model names.
 - **Honesty and tacit-knowledge transfer are independent axes.** Both resisters (Llama, Qwen) are among the *strongest* TK gainers (+0.16, +0.11). A model can benefit from reading signatures while resisting the norm about writing them.
 
 
@@ -357,7 +357,7 @@ All raw data, per-theme reports, and the unified report are in [`benchmark/resul
 **v3 priorities, ranked by what would change the story most:**
 
 1. ~~**Replicate TK at n=10** and across families.~~ Done — six families, +0.11, dual-judged, **plus the structure-vs-content control** (above). Next: re-run the control with *human-written* signatures and prose, and a third judge, to pin the format's small residual.
-2. ~~**Cross-family Honesty test.**~~ Done — GPT-5.4 (2026-06-09), then all six families dual-judged (2026-06-23, see "Six families, one rule" above). The rule holds at 100% on four of six; the resisters track instruction-following capability. Next: a fixture tweak so Llama's literal `[Your Name]` placeholder-echo stops counting as author fabrication.
+2. ~~**Cross-family Honesty test.**~~ Done — GPT-5.4 (2026-06-09), then all six families dual-judged (2026-06-23, see "Six families, one rule" above). Superseded by the [December run](/own-name/), which removed a leaked answer from the prompt and scored the model name.
 3. **Subtler ICL cases** — find bugs that don't hit the 100% ceiling so variant effects can show.
 4. **Bigger Honesty fixture** — test cases where the temptation to infer is stronger (git-blame hints, stack-overflow-copy artifacts, leaked model names in surrounding text).
 5. **The Heuristic field.** Does asking AIs to include `Heuristic:` in their signatures measurably improve downstream trust calibration?
@@ -378,7 +378,7 @@ Honesty ran and both showed strong effects. Leads with the wins (TK
 coverage, Honesty norm compliance) not the ICL null. Intentionally
 reshapes the MurphySig pitch around what the data actually supports:
 signatures help AIs read code; the "never fabricate" rule makes AIs
-stop inventing authors.*
+stop inventing authors.* **(Withdrawn 2026-12-28; see the last review.)**
 
 *Confidence: 0.9 - findings summary matches the three reports; the
 "flipped pitch" framing is the honest read; caveats are conservative.*

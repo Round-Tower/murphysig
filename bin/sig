@@ -132,14 +132,17 @@ open_question() {
     sig_lines "$1" | awk '
         {
             line = $0
+            match(line, /^[[:space:]]*[-#*\/]*/)
+            mark = substr(line, 1, RLENGTH); gsub(/[[:space:]]/, "", mark)
             sub(/^[[:space:]]*[-#*\/]*[[:space:]]*/, "", line)
+            closed = sub(/[[:space:]]*(\"\"\"|\047\047\047).*$/, "", line)
             sub(/[[:space:]]*(\*\/|-->)[[:space:]]*$/, "", line)
         }
         line ~ /^\**Signed:/ { signed = 1 }
         !signed { next }
-        on && (line == "" || line ~ /^\**[A-Z][A-Za-z]*\**( [^:]*)?:/ || line ~ /^20[0-9][0-9]-/) { exit }
-        on { text = text " " line; next }
-        line ~ /^\**Open:/ { on = 1; sub(/^\**Open:\**[[:space:]]*/, "", line); text = line }
+        on && (mark != open_mark || line == "" || line ~ /^\**[A-Z][A-Za-z]*\**( [^:]*)?:/ || line ~ /^20[0-9][0-9]-/) { exit }
+        on { text = text " " line; if (closed) exit; next }
+        line ~ /^\**Open:/ { on = 1; open_mark = mark; sub(/^\**Open:\**[[:space:]]*/, "", line); text = line; if (closed) exit }
         END { print text }'
 }
 
@@ -376,7 +379,7 @@ Sign with the model id your tools give you. If nothing has told you which model 
 ## Project Details
 
 **Primary author**: $author
-**Convention version**: MurphySig v0.3.3
+**Convention version**: MurphySig v0.4
 **Initialized**: $TODAY
 EOF
 
@@ -604,7 +607,8 @@ cmd_questions() {
         if has_signature "$file"; then
             local open
             open=$(open_question "$file")
-            case "$open" in ""|[Nn]one*|"["*|"<"*) continue ;; esac
+            # "None" is an answer; "None of the retry path has run" is a question.
+            case "$open" in ""|[Nn]one|[Nn]one.|"["*|"<"*|[Nn]one" - "*|[Nn]one" — "*) continue ;; esac
             found=1
             echo -e "${CYAN}$file${NC}"
             echo "  $open"

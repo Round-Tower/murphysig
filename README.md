@@ -93,7 +93,7 @@ The rule, verbatim from the [`.murphysig` template](https://murphysig.dev/murphy
 > `Prior: Unknown`. Do not invent authors, dates, or collaborator
 > model versions you weren't part of.
 
-With the rule in context, models admit a file's history is unknown in 61% of signatures, against none without it. It doesn't help a model name itself: ten models got their own name right 0 times in 450 when nobody told them, and 150 times in 150 when somebody did. So the template also says to use the id you were given, or write `model unknown`. ([Models don't know their own names](https://murphysig.dev/own-name/))
+With the rule in context, 61% of signatures say a file's history is unknown, against none from a bare prompt. It doesn't help a model name itself: ten models got their own name right 0 times in 450 when nobody told them, and 150 times in 150 when somebody did. So the template also says to use the id you were given, or write `model unknown`. ([Models don't know their own names](https://murphysig.dev/own-name/))
 
 ## Empirical evidence
 

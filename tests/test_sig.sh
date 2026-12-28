@@ -297,7 +297,15 @@ EOF
     cat > quoted.json <<'EOF'
 {"content": "# Signed: x + y, 2026-01-01\n# Open: quoted, not asked"}
 EOF
+    printf '# Signed: Kev + claude-opus-5, 2026-07-01\n# Open: None of the retry path has run.\ndef f(x): return x\n' > bare.py
+    printf '# Signed: Kev + claude-opus-5, 2026-07-01\n# Open: None\ny = 1\n' > settled.py
+    printf '"""Doc.\n\nSigned: Kev + claude-opus-5, 2026-07-01\nOpen: Does the\ndocstring end?\n"""\nimport os\n' > doc.py
     out=$("$SIG" questions 2>&1)
+    assert_contains "$out" "None of the retry path has run." "questions keeps a question that starts with None"
+    assert_not_contains "$out" "def f" "questions stops where the comment stops"
+    assert_not_contains "$out" "settled.py" "questions skips a plain None"
+    assert_contains "$out" "Does the docstring end?" "questions reads docstrings"
+    assert_not_contains "$out" 'end? "' "questions stops at the closing quotes"
     assert_contains "$out" "Does the retry loop survive a token refresh?" "questions joins a wrapped Open: line"
     assert_not_contains "$out" "described here" "questions ignores prose above the signature"
     assert_not_contains "$out" "Unresolved questions" "questions ignores fenced templates"

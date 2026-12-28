@@ -86,6 +86,11 @@ class JudgeDiff(unittest.TestCase):
 
 
 class EndToEnd(unittest.TestCase):
+    def test_a_repo_with_no_commits_is_skipped(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q", d], check=True)
+            self.assertEqual(sa.main([d]), 0)
+
     def test_history_counts_only_edits_to_already_signed_files(self):
         with tempfile.TemporaryDirectory() as d:
             def run(*a, day="2026-08-01"):

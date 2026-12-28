@@ -287,6 +287,11 @@ def main(argv: list[str] | None = None) -> int:
 
     def one(repo: str) -> tuple[str, list[Sig], list[tuple[str, bool]]]:
         ref = default_ref(repo)
+        try:
+            git(repo, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+        except RuntimeError:
+            print(f"{repo}: no commits, skipped", file=sys.stderr)
+            return Path(repo).resolve().name, [], []
         return Path(repo).resolve().name, list(snapshot(repo, ref).values()), edits(repo, ref, args.since)
 
     with ThreadPoolExecutor(4) as pool:
