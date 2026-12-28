@@ -864,8 +864,7 @@ Review: Kev + claude-fable-5-1, 2026-09-06 (later) — audit re-run bullet.
 
 ---
 
----
-## Session — 2026-12-28 · feat/practice-evidence · the 11% → 0% headline withdrawn; identity run; practice counted
+## Session — 2026-12-28 · main · 11% → 0% withdrawn, identity run live
 
 - **Claims review found the honesty test was broken.** The warm prompt's example held the `Prior: Unknown` line it
   was scored on, and no rubric asked *which* model was named (0/396 archived signatures name the right one).
@@ -876,8 +875,13 @@ Review: Kev + claude-fable-5-1, 2026-09-06 (later) — audit re-run bullet.
   admitting something unchecked. A 40-entry read says "Review:" mostly means change note, not second opinion.
 - **Outside use:** one developer, 29 public repos, declared 2026-10-26; no signed files in the six cloned.
 - **HN:** guidelines now say no generated or AI-edited text in posts or comments. The v3 draft can't be posted. Kev writes it.
-- **Open:** filler rate since the hook; does an agent told its id keep using it late in a long session; og-image redrawn at v0.4.
-- **Tried and reverted, same day:** a redesign (blue ink, Atkinson Hyperlegible, yellow highlighter, PR #56). Kev: "the original site was nicer". The cream-and-serif look is his and stays; show a preview before changing it.
+- **Merged and live:** #55 (claims, /own-name, /practice), #56 (redesign, undone), #57 (original look back, corrected claims kept).
+- **Redesign rejected:** blue ink, Atkinson Hyperlegible, yellow highlighter. Kev: "the original site was nicer". Its verbatim-quote
+  tooling (`pull_notes.py`, `Note.astro`) went with it; it's in git at db18e32 if quotes from other repos are wanted again.
+- **Kev's calls:** /own-name and /practice stay in Claude's voice with the byline on top; signatures (not code) from his private repos may be quoted.
+- **Next up:** Kev writes the HN post (facts: `scratch/hn-2026-12-28.md`, untracked; submit /own-name, Tue–Thu 13:00–15:00 UTC).
+  Astro PR #54 fails its site build, and two high Dependabot alerts (`domutils`) are open.
+- **Open:** how many reviews since the hook are filler; does an agent told its id still use it late in a long session.
 
 <!--
 Signed: Kev + claude-opus-5-6, 2026-12-28
