@@ -8,7 +8,7 @@
     stroke-linejoin="round"
   />
   <style>
-    path { stroke: #16245c; }
+    path { stroke: #000; }
     @media (prefers-color-scheme: dark) {
       path { stroke: #FFF; }
     }

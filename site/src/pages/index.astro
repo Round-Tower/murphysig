@@ -37,122 +37,421 @@
  * Kev's to confirm, not git's.
  * Confidence now 0.85 on the quotes (byte-compared); the voice note stands.
  *
- * Review: Kev + claude-opus-5-6, 2026-12-28 — rebuilt around one idea (a note
- * the next reader can check) and cut by about half. The 11% → 0% hero is gone:
- * its prompt leaked the answer and nobody scored the model name (/own-name).
- * The Rubin receipt is gone too: "no model in the room" was untrue, the commit
- * that carried it was co-authored by Opus 4.7. The two receipts kept are the
- * existing verbatim blocks, untouched. Every number is from /practice,
- * /own-name or /benchmark. Confidence 0.8; the voice is still Kev's to check.
- *
- * Review: Kev + claude-opus-5-6, 2026-12-28, later — redesigned at Kev's word
- * ("happy for you to redesign the site"). The signatures are now the page:
- * eight real ones, pulled by scripts/pull_notes.py and never typed, with the
- * author's own doubts highlighted. Kev cleared quoting his private repos the
- * same day. The GemmaVision receipt made way for them. Confidence 0.8.
+ * Review: Kev + claude-opus-5-6, 2026-12-28 — the August page, restored. I
+ * rebuilt it twice today; Kev: "the original site was nicer". The look and
+ * structure are the original's. Only claims that had failed are changed: the
+ * 11% → 0% hero and paragraph (its prompt leaked the answer, see /own-name),
+ * the August file counts, and the Rubin intro (its commit was co-authored by
+ * Opus 4.7, so "no model in the room" was untrue). Confidence 0.9.
  */
 
 import ArtLayout from '../layouts/ArtLayout.astro';
-import Note from '../components/Note.astro';
 ---
 
-<ArtLayout wide title="Make the model say what it didn't check" description="MurphySig is a comment an AI model leaves in the file: who made it, how sure they were, and what nobody has checked. No tools needed." canonical="https://murphysig.dev">
-<div class="home">
+<ArtLayout title="Sign Your Work — Human-Readable Code Provenance" canonical="https://murphysig.dev">
 
-    <div class="hero">
-        <div>
-            <h1>Make the model say what it didn't check</h1>
-            <p class="lede">
-                MurphySig is a comment left in the file: who made this, how sure they were, and what
-                nobody has checked yet. Any language, no tools.
-            </p>
-        </div>
-        <Note id="hit-marks" from="from Home Front, a game" doubts={["nobody has been hit with it up."]} />
-    </div>
-
-    <section class="wall">
-        <h2>AI code looks finished. These notes say where it isn't.</h2>
-        <div class="text">
-            <p>
-                I'm Kev. I build apps and games with AI models, and I ask each one to sign its work.
-                These are real signatures from my repos. The yellow is the model, or the two of us,
-                saying what we didn't know.
-            </p>
-        </div>
-        <label class="only"><input type="checkbox" id="only" /> Show only the doubts</label>
-        <div class="notes">
-            <Note id="lamps" from="from Home Front. Street lamps for an Irish village." doubts={["are a guess at an Irish village; poles may stand in a hedge"]} />
-            <Note id="encouragement" from="from Dyslexia.ai. When to tell a learner they nearly had it." doubts={["is a judgement call about when a score encourages and when it scolds, and it wants real learner data (or Kev's eye) to confirm."]} />
-            <Note id="ducker" from="from Rubin, a meditation app. How far the music dips under the voice." doubts={["Taste call; verify by ear."]} />
-            <Note id="hud" from="from Mariachi Rumble, a game. How the health bar reacts to a hit." doubts={["Which reactions and how big are Claude's guesses", "Unseen on a phone or a TV.", "is a shake on the health block welcome on a phone, on top of the red wince?"]} />
-            <Note id="egress" from="from M1K3, an assistant that runs on your own device. What it says when you ask if your data leaves." doubts={["NOT reproduced on the Mac", "not a blind score", "a heuristic, unmeasured on the phone"]} href="https://github.com/Round-Tower/M1K3/blob/a0b8775560a1e77fd496de11c21bf3089d877676/macos/Sources/M1K3Chat/EgressDisclosure.swift#L39-L45" />
-        </div>
-        <p class="text">
-            The words are exactly as they appear in each file. Only the comment marks and line breaks are gone.
-            M1K3 is public, so you can check that one. The others are private.
+    <header class="mb-24 md:mb-32">
+        <h1 class="text-6xl md:text-9xl font-serif leading-[0.9] tracking-tight mb-8">
+            MurphySig
+        </h1>
+        <p class="text-xl md:text-2xl font-serif text-neutral-600 max-w-lg leading-relaxed mb-12">
+            Sign your work.
         </p>
-    </section>
 
-    <section>
-        <h2>The next model reads the note, and sometimes it's wrong</h2>
-        <div class="text">
+        <!-- Empirical hero — the load-bearing finding above the fold. -->
+        <div class="figure-hero-pair">
+            <a href="/own-name/" class="figure-hero block no-underline group">
+                <div class="figure-hero-number">
+                    <span class="secondary">0%</span>
+                    <span class="arrow">→</span>
+                    <span data-countup data-to="100" data-suffix="%">100%</span>
+                </div>
+                <div class="figure-hero-caption">
+                    Models signing with their own name — <em>untold vs told</em>
+                </div>
+            </a>
+            <a href="/benchmark/" class="figure-hero block no-underline group">
+                <div class="figure-hero-number">
+                    <span data-countup data-to="94" data-suffix="%">94%</span>
+                    <span class="arrow">/</span>
+                    <span class="secondary" data-countup data-to="6" data-suffix="%">6%</span>
+                </div>
+                <div class="figure-hero-caption">
+                    The briefing gain is <em>content, not format</em> — six families, the control says so
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <section class="space-y-12 md:space-y-16">
+
+        <!-- 1. Why this exists — Kev, plainly -->
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed space-y-8">
+
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">The Gallery Problem</h2>
+                <p class="text-2xl md:text-3xl leading-snug text-neutral-800">
+                    I'm Kev. I build software with AI all day.
+                </p>
+                <p>
+                    A reading app for dyslexic kids. A map that lives on your desktop. A meditation
+                    app. A fox in my menu bar. Some of it with Claude, some with Gemini, some at
+                    2am with whatever model was awake.
+                </p>
+                <p>
+                    And six months later I'd open a file and have no idea what we were thinking.
+                    Not what the code does — the code says that. <em>Why</em> it's like that. What
+                    we tried that didn't work. What we weren't sure about. That part was gone.
+                </p>
+                <p>
+                    So we started leaving a note. That's it. That's the whole idea.
+                </p>
+            </div>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 2. What it looks like — a real signature from a real repo -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">What it looks like</h2>
+                <p>
+                    One comment block. Who made it. What they were thinking. How sure they were.
+                    Here's a real one, from the meditation app. It carries only my name, though git shows a
+                    model co-wrote the commit. A review dated the next day answered half of its open question:
+                </p>
+            </div>
+
+        </article>
+
+        <div class="sigblock bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm overflow-x-auto">
+            <div class="text-neutral-500 select-none mb-4 font-mono text-sm">rubin · KokoroVoiceSynthesisAdapter.kt</div>
+<pre class="text-neutral-700">/**
+ * Signed: Kev, 2026-03-23
+ * Format: MurphySig v0.3.3 (https://murphysig.dev/spec)
+ * Prior: Unknown (no signature existed before this edit)
+ *
+ * Context: Bridges Kokoro-82M neural TTS into Rubin's voice system.
+ * Thread-safe with Mutex, 240s timeout for thermal throttling worst case.
+ * Falls back to platform TTS if Kokoro fails. Ported from m1k3.
+ *
+ * Confidence: High - timeout architecture simplified, no nested timeouts
+ * Open: Is 240s timeout too generous? Could pre-warm fail silently on low-end devices?
+ *
+ * Reviews:
+ *
+ * <span class="sigwrap">2026-03-24 (Kev + claude-opus-4-6): Security/reliability review: Mutex serialization correct for sequential guidance. 240s timeout justified by thermal throttling math (60 tokens x 3.6s = 216s + playback). Fallback chain solid — Kokoro failure gracefully degrades to platform TTS. Pre-warm pattern eliminates cold-start latency. Clean adapter pattern. Confidence now High.</span>
+ */</pre>
+            <div class="text-neutral-500 mt-4 font-mono text-xs">Lines 1–16 at rubin commit 0a64b00e, verbatim. The 2026-03-24 review is one line in the file, soft-wrapped here; a review added in October now sits above it.</div>
+        </div>
+
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed space-y-8">
+
             <p>
-                Cartogram draws a live map as your wallpaper. In June, one model wrote that the map
-                moves once a second. In July, another believed the note, "fixed" the code to match,
-                and watched it stutter. The code had been right all along. So it put the code back
-                and wrote down what it had learned.
+                No tools. No dependencies. Just a comment that tells the truth.
+            </p>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 3. The receipts — this is practised, not preached -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">These are not mock-ups</h2>
+                <p>
+                    Every signature on this page is quoted verbatim from a repo I work in. As of
+                    December 2026 there are <strong>3,535 signed files across sixteen of my
+                    repos</strong> — Swift, Kotlin, Python, shell, HTML, even a fragment of my
+                    zsh config. About <strong>one in five</strong> says, in the file, that something
+                    wasn't checked. Going back is the hard part: only 19% of larger edits left a review
+                    until a commit check began asking for one in September, and 80% have since.{' '}
+                    <a href="/practice/" class="underline">What the models wrote down, and what it doesn't prove →</a>
+                </p>
+            </div>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 4. The centrepiece — three models, two months, one honest file -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">My favourite one</h2>
+                <p>
+                    Three models across two months, on the engine that renders Cartogram's desktop
+                    wallpaper. Read the last review closely: the model discovered that the{' '}
+                    <em>previous signature's prose</em> was wrong — and the code was right. Then
+                    it said so, in the file, where the next one of us will read it before touching
+                    anything.
+                </p>
+            </div>
+
+        </article>
+
+        <div class="sigblock bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm overflow-x-auto">
+            <div class="text-neutral-500 select-none mb-4 font-mono text-sm">cartogram · MapKitBackendView.swift</div>
+<pre class="text-neutral-700">// Signed: Kev + claude-opus-4-7 (1M), 2026-05-26, Confidence 0.7
+// Native MKMapView wallpaper backend behind the MapRendering protocol — the
+// battery-friendly engine. Style→MKMapConfiguration and zoom→distance judgement is
+// extracted to the tested MapKitStyleMapping; this file is the AppKit/MapKit glue
+// (camera, appearance, pulse layer, drift timer), untested like PowerMonitor. Pulse
+// is config-driven not policy-gated, mirroring the web CSS pulse. Prior: Unknown.
+// Reviewed: claude-opus-4-6, 2026-06-21 — perf overhaul: drift changed from
+// setCamera(animated:false) at N fps to setCamera(animated:true) at 1s intervals
+// (MapKit rotates the rendered surface instead of re-rendering tiles — ~0% CPU).
+// Pulse changed from CABasicAnimation (60fps compositor recomposites) to 4fps
+// Timer-driven discrete animation (~93% fewer compositor wakes). Together: 52% → 0%
+// CPU. Confidence 0.85.
+// Reviewed: claude-opus-5, 2026-07-28 — drift cadence: tried, failed, reverted.
+// The 2026-06-21 note above says 1s intervals; the constant that shipped in that
+// same commit was 0.1s. I took that mismatch as a bug and lengthened the interval
+// (a size-adaptive DriftCadence, 0.6s→1.6s, later 1.0s), reasoning that fewer
+// retargets must be proportionally cheaper on a large surface. On hardware it was
+// stop-motion at every value tried, because MapKit does not stretch a camera
+// animation to fill the gap — and wrapping the call in an NSAnimationContext with
+// an explicit duration doesn't change that, since setCamera(_:animated:) is
+// imperative and ignores the ambient context. So 0.1s was not a regression; it is
+// load-bearing, and the 1s in the 06-21 note is the part that was wrong. Reverted
+// to 0.1s, DriftCadence deleted rather than left as a dead knob.
+// The large-display lag it was meant to address was elsewhere and is measured:
+// uncapped snapshot canvas and a main-thread 16-bit PNG encode (65MB→10MB), both
+// fixed in this branch. Confidence 0.9 on the revert (observed directly); the
+// standing lesson is that drift cost needs Instruments, not reasoning.</pre>
+            <div class="text-neutral-500 mt-4 font-mono text-xs">The whole block: lines 284–310 at cartogram commit 30aba265, verbatim. A third review (2026-09-23) has since been added on develop.</div>
+        </div>
+
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed space-y-8">
+
+            <p>
+                That's the whole convention in one comment. A confident note turned out to be the
+                bug. The code was innocent. And the correction is now part of the file's memory,
+                so nobody — human or model — "fixes" that constant again.
+            </p>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 5. Confidence is a live value -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">Confidence is a number that moves</h2>
+                <p>
+                    Not decoration — a live value. This spike was signed 0.5 and reviewed 0.9
+                    the same day, with the measurement attached:
+                </p>
+            </div>
+
+        </article>
+
+        <div class="sigblock bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm overflow-x-auto">
+            <div class="text-neutral-500 select-none mb-4 font-mono text-sm">m1k3 · GemmaVisionSpike.swift</div>
+<pre class="text-neutral-700">//  Signed: Kev + claude-sonnet-5, 2026-07-14, Confidence 0.5 (spike; compiles,
+//  on-device run pending), Prior: Unknown
+//  Review: claude-fable-5, 2026-07-14 — the on-device run HAPPENED same day:
+//  e4b FAILS to load under MLXVLM (keyNotFound layers.24.self_attn.v_proj —
+//  upstream Gemma4 VLM lacks the KV-shared-layer sanitize fix; e4b has 18
+//  shared layers, 12B has 0); gemma-4-12B-it-4bit loads + describes the M1K3
+//  app icon correctly, 265 prompt tokens/image, 7333MB peak. Confidence now
+//  0.9 for the instrument itself (measured live, results in PR #39).</pre>
+            <div class="text-neutral-500 mt-4 font-mono text-xs">Lines 25–32 at m1k3 commit d665fab8, verbatim. A third entry on 2026-10-06 recorded that an upstream fix later let e4b load; the spike was retired in October.</div>
+        </div>
+
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed space-y-8">
+
+            <p class="text-neutral-600">
+                It gets a bit daft in places, and I like that. The spoken lines in the meditation
+                app carry a review signed by a Rick Rubin persona — <em>"Cut the commas that
+                stacked two clauses into one breath (each line is one beat now)"</em>. My keychain
+                secret loader, a zsh fragment that isn't even app code, has a signature. Once signing is a reflex,
+                everything gets one.
+            </p>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 6. The AI angle — empirically grounded, honest framing kept -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">And it gets better</h2>
+                <p>
+                    When you sign your work, the next AI to read that file understands it better.
+                    We ran the benchmark to be sure.
+                </p>
+                <p>
+                    Signed code gets <strong>+0.11 better coverage</strong>
+                    when an AI briefs it — across six model families. When we ran the control, the gain turned out to be
+                    the <strong>information you wrote down</strong>, not the format: a length-matched plain comment does 80–94% as well.
+                </p>
+                <p>
+                    One thing a model can't do is sign its own name. Ten models, not told which one they
+                    were, got it right <strong>0 times in 450</strong>. Told, they got it right
+                    <strong>150 times in 150</strong>. So the setup below tells them to use the id they're
+                    given, or write <code class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">model unknown</code>.{' '}
+                    <a href="/own-name/" class="underline">Read that one →</a>
+                </p>
+
+                <!-- The cross-family claim, drawn. Data: run 2026-06-23_tk-cross-family-6
+                     (300 briefings, Opus 4.6 judge; GPT-5.4 concurs on every delta). -->
+                <div class="mviz mviz-dumbbell not-prose">
+                    <div class="mviz-head">
+                        <div class="mviz-title">Briefing coverage, unsigned → signed</div>
+                        <div class="mviz-legend">
+                            <span class="mviz-key mviz-key-u">unsigned</span>
+                            <span class="mviz-key mviz-key-s">signed</span>
+                        </div>
+                    </div>
+                    <div class="mviz-row" style="--i:0">
+                        <span class="mviz-label">DeepSeek</span>
+                        <span class="mviz-track" style="--u:43%;--s:59%">
+                            <span class="mviz-conn"></span>
+                            <span class="mviz-dot mviz-dot-u" data-tip="unsigned 0.43"></span>
+                            <span class="mviz-dot mviz-dot-s" data-tip="signed 0.59"></span>
+                        </span>
+                        <span class="mviz-value">+0.16</span>
+                    </div>
+                    <div class="mviz-row" style="--i:1">
+                        <span class="mviz-label">Llama</span>
+                        <span class="mviz-track" style="--u:38%;--s:54%">
+                            <span class="mviz-conn"></span>
+                            <span class="mviz-dot mviz-dot-u" data-tip="unsigned 0.38"></span>
+                            <span class="mviz-dot mviz-dot-s" data-tip="signed 0.54"></span>
+                        </span>
+                        <span class="mviz-value">+0.16</span>
+                    </div>
+                    <div class="mviz-row" style="--i:2">
+                        <span class="mviz-label">Mistral</span>
+                        <span class="mviz-track" style="--u:56%;--s:67%">
+                            <span class="mviz-conn"></span>
+                            <span class="mviz-dot mviz-dot-u" data-tip="unsigned 0.56"></span>
+                            <span class="mviz-dot mviz-dot-s" data-tip="signed 0.67"></span>
+                        </span>
+                        <span class="mviz-value">+0.11</span>
+                    </div>
+                    <div class="mviz-row" style="--i:3">
+                        <span class="mviz-label">Qwen</span>
+                        <span class="mviz-track" style="--u:65%;--s:76%">
+                            <span class="mviz-conn"></span>
+                            <span class="mviz-dot mviz-dot-u" data-tip="unsigned 0.65"></span>
+                            <span class="mviz-dot mviz-dot-s" data-tip="signed 0.76"></span>
+                        </span>
+                        <span class="mviz-value">+0.11</span>
+                    </div>
+                    <div class="mviz-row" style="--i:4">
+                        <span class="mviz-label">Gemini</span>
+                        <span class="mviz-track" style="--u:67%;--s:75%">
+                            <span class="mviz-conn"></span>
+                            <span class="mviz-dot mviz-dot-u" data-tip="unsigned 0.67"></span>
+                            <span class="mviz-dot mviz-dot-s" data-tip="signed 0.75"></span>
+                        </span>
+                        <span class="mviz-value">+0.07</span>
+                    </div>
+                    <div class="mviz-row" style="--i:5">
+                        <span class="mviz-label">Grok</span>
+                        <span class="mviz-track" style="--u:61%;--s:67%">
+                            <span class="mviz-conn"></span>
+                            <span class="mviz-dot mviz-dot-u" data-tip="unsigned 0.61"></span>
+                            <span class="mviz-dot mviz-dot-s" data-tip="signed 0.67"></span>
+                        </span>
+                        <span class="mviz-value">+0.06</span>
+                    </div>
+                    <div class="mviz-axis">
+                        <span></span>
+                        <span class="mviz-axis-scale"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1.0</span></span>
+                        <span></span>
+                    </div>
+                    <div class="mviz-note">
+                        300 briefings, judge-scored coverage per family. <em>Every family improves</em> —
+                        and two independent judges agree on every delta. <a href="/benchmark/" class="underline">Full data →</a>
+                    </div>
+                </div>
+
+                <p>
+                    The signature isn't metadata. It's a note the future reads —
+                    it teaches whoever comes next, human or model, how to read the past.
+                </p>
+            </div>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 7. Try it — zero friction -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">Try it now</h2>
+                <p>
+                    Open any file. Add this at the top:
+                </p>
+            </div>
+        </article>
+
+        <div class="bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm font-mono text-sm md:text-base">
+            <span class="text-green-700">// Signed:</span> <strong class="text-black">[You] + [your AI], [today]</strong>
+        </div>
+
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed">
+            <p>
+                That's you signing. Everything else — confidence, context, reviews — is optional.
+                Start with the one-liner. Make it a reflex, not a chore.
+            </p>
+
+            <hr class="border-neutral-200 w-12 my-12" />
+
+            <!-- 8. Install to a repo — the .murphysig setup -->
+            <div>
+                <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">Or set up a whole project</h2>
+                <p>
+                    Drop a <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">.murphysig</code> file at your repo root and your AI collaborators will respect the convention automatically —
+                    read signatures before changing, reference context, never fabricate provenance.
+                    One line gets you there:
+                </p>
+            </div>
+        </article>
+
+        <div class="bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm font-mono text-sm md:text-base overflow-x-auto">
+            <span class="text-neutral-400 select-none">$ </span><span class="text-black">curl -sL murphysig.dev/init | bash</span>
+        </div>
+
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed">
+            <p>
+                Writes a <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">.murphysig</code> seeded with your git author + today's date,
+                and points <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">CLAUDE.md</code> or <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">AGENTS.md</code> at it if either exists.
+                That covers the lot: <strong>Claude Code</strong> reads <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">CLAUDE.md</code>;
+                <strong>Codex</strong>, <strong>OpenClaw</strong>, and <strong>Hermes</strong> all speak <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">AGENTS.md</code> — one note reaches every agent that visits.
+                Idempotent, readable source at <a href="/init.sh" class="underline">/init.sh</a> before you run anything.
+            </p>
+            <p class="text-neutral-500 text-base">
+                Not a <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">curl | bash</code> person? Grab <a href="/murphysig-template.txt" class="underline">the template</a> and paste it yourself.
+                Same result, zero dependencies either way.
+            </p>
+        </article>
+
+        <!-- 9. Teach the agent — the /sign snippet -->
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed">
+            <h2 class="text-xl font-sans font-medium mb-2 tracking-wide text-neutral-900 uppercase text-xs">Or teach your AI to sign</h2>
+            <p>
+                Want your assistant to sign its work in any project, with any model? Append the
+                convention straight to your agent instructions:
+            </p>
+        </article>
+
+        <div class="bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm font-mono text-sm md:text-base overflow-x-auto">
+            <div><span class="text-neutral-400 select-none">$ </span><span class="text-black">curl -sL murphysig.dev/sign &gt;&gt; CLAUDE.md</span><span class="text-neutral-400 select-none">   # Claude Code</span></div>
+            <div class="mt-2"><span class="text-neutral-400 select-none">$ </span><span class="text-black">curl -sL murphysig.dev/sign &gt;&gt; AGENTS.md</span><span class="text-neutral-400 select-none">   # Codex · OpenClaw · Hermes</span></div>
+        </div>
+
+        <article class="prose prose-neutral max-w-none font-serif text-lg leading-relaxed">
+            <p class="text-neutral-500 text-base">
+                Adds a short, vendor-neutral block to <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">CLAUDE.md</code> (or <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">AGENTS.md</code>) that teaches the model to record intent, confidence, and open questions — and never fabricate provenance. Read it first at <a href="/sign" class="underline">/sign</a>.
+            </p>
+        </article>
+
+        <!-- 10. Close — Kev's line -->
+        <div class="prose prose-lg prose-neutral font-serif pt-8">
+            <p class="text-xl md:text-2xl leading-snug text-neutral-600 italic">
+                We're here to make things. <strong class="text-neutral-900 not-italic">Ship fast, ship with craft, sign the work.</strong>
             </p>
         </div>
-        <div class="pair">
-            <Note id="drift-june" from="from Cartogram, 21 June" />
-            <Note id="drift-july" from="from Cartogram, 28 July" doubts={["I took that mismatch as a bug", "the 1s in the 06-21 note is the part that was wrong"]} />
+
+        <!-- 11. Three CTAs: spec · benchmark · whitepaper -->
+        <div class="flex flex-wrap gap-8 pt-12">
+            <a href="/spec" class="inline-block border-b-2 border-black pb-1 text-2xl font-serif italic hover:text-neutral-600 transition-colors">
+                Read the Specification &rarr;
+            </a>
+            <a href="/benchmark" class="inline-block border-b-2 border-neutral-300 pb-1 text-2xl font-serif italic text-neutral-500 hover:text-neutral-900 hover:border-black transition-colors">
+                Does it actually work? &rarr;
+            </a>
+            <a href="/whitepaper" class="inline-block border-b-2 border-neutral-300 pb-1 text-2xl font-serif italic text-neutral-500 hover:text-neutral-900 hover:border-black transition-colors">
+                Why this exists &rarr;
+            </a>
         </div>
+
     </section>
 
-    <section>
-        <h2>What goes in a signature</h2>
-        <dl class="fields">
-            <div><dt>Signed: You + your-model-id, 2026-12-28</dt><dd>Who made it, and with which model. This line is enough on its own.</dd></div>
-            <div><dt>Context: Retries twice, then gives up.</dt><dd>Why it's like this. The code can't tell you that.</dd></div>
-            <div><dt>Confidence: 0.6 - only tested offline</dt><dd>How sure you are, and why. Words work as well as a number.</dd></div>
-            <div><dt>Open: What if the token expires mid-retry?</dt><dd>What nobody has checked. A later note can answer it.</dd></div>
-        </dl>
-    </section>
-
-    <section>
-        <h2>Does it work?</h2>
-        <div class="answers">
-            <div class="text">
-                <h3>Models do admit what they skipped</h3>
-                <p>About one in five of my 3,535 signed files says something wasn't checked. That's counted from git, and <a href="/practice/">so are the limits</a>.</p>
-            </div>
-            <div class="text">
-                <h3>The next model understands more</h3>
-                <p>Six kinds of model explained code better when it was signed. A plain comment with the same facts did nearly as well, so <a href="/benchmark/">it's the writing down that helps</a>, not my format.</p>
-            </div>
-            <div class="text">
-                <h3>It doesn't make the code better</h3>
-                <p>We tested that and found no effect. It shows you where the problems might be. Somebody still has to look.</p>
-            </div>
-            <div class="text">
-                <h3>Models get their own names wrong</h3>
-                <p>Asked to sign without being told which model they were, ten models got it right 0 times in 450. Told, they got it right 150 times in 150. <a href="/own-name/">Tell yours its name</a>.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="more">
-        <h2>Start with one file</h2>
-        <div class="text">
-            <p>Write a signature at the top of a file you're working on. If you'd like your AI tools to do it from now on, run this in your repo:</p>
-            <code class="cmd">curl -sL murphysig.dev/init | bash</code>
-            <p>
-                It adds a short <code>.murphysig</code> file and points <code>CLAUDE.md</code> or <code>AGENTS.md</code> at it, if you have one.{' '}
-                <a href="/init.sh">Read the script first</a>, or <a href="/murphysig-template.txt">copy the text yourself</a>.
-            </p>
-            <p><a href="/spec/">The full spec</a> covers reviews, several authors, and what to do with a file nobody signed.</p>
-        </div>
-    </section>
-
-</div>
 </ArtLayout>

@@ -12,9 +12,6 @@
  *
  * 2026-09-05 (Kev + claude-fable-5-1): Only the Format: line has changed since
  * signing (v0.3.3). Confidence now 0.9, held.
- *
- * 2026-12-28 (Kev + claude-opus-5-6): Says what happened and where to go, in the
- * redesign's type. Confidence 0.9.
  */
 
 import ArtLayout from '../layouts/ArtLayout.astro';
@@ -25,7 +22,16 @@ import ArtLayout from '../layouts/ArtLayout.astro';
     description="This page doesn't exist."
     canonical="https://murphysig.dev/404"
 >
-    <h1 class="text-5xl md:text-7xl mb-6">There's no page here</h1>
-    <p class="text-xl mb-8">The link may be old, or the address may have a typo.</p>
-    <p class="text-xl"><a href="/" class="underline underline-offset-4 decoration-2">Go to the home page</a></p>
+    <div class="min-h-[60vh] flex flex-col justify-center">
+        <h1 class="text-6xl md:text-8xl font-serif leading-[0.9] tracking-tight mb-6">
+            404
+        </h1>
+        <p class="text-xl md:text-2xl font-serif text-neutral-600 mb-12">
+            This page has no provenance.<br/>
+            <span class="text-neutral-400">It was never signed into existence.</span>
+        </p>
+        <a href="/" class="inline-block border-b-2 border-black pb-1 text-lg font-serif italic hover:text-neutral-600 transition-colors">
+            Return to the gallery &rarr;
+        </a>
+    </div>
 </ArtLayout>

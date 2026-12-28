@@ -30,9 +30,7 @@ This is the most useful part. In 737 files, a signature or review says that some
 - Its street lamps: "a guess at an Irish village; poles may stand in a hedge"
 - A reading app's cut-off for "nearly there": "it wants real learner data (or Kev's eye) to confirm."
 
-They're quoted in full on [the home page](/).
-
-[EgressDisclosure.swift](https://github.com/Round-Tower/M1K3/blob/a0b8775560a1e77fd496de11c21bf3089d877676/macos/Sources/M1K3Chat/EgressDisclosure.swift#L39-L58) in M1K3 is the one to read if you only read one, because it's public. It decides what the app says when you ask whether your data leaves your device. In November a model fixed a bug there and noted that it had *not* reproduced the bug on the Mac and had *not* measured the fix on a phone. Three weeks later a different model changed the behaviour again, measured it, and recorded that the opening line got much better while the overall score got slightly worse.
+[EgressDisclosure.swift](https://github.com/Round-Tower/M1K3/blob/a0b8775560a1e77fd496de11c21bf3089d877676/macos/Sources/M1K3Chat/EgressDisclosure.swift#L39-L58) in M1K3 is a good one to read. It decides what the app says when you ask whether your data leaves your device. In November a model fixed a bug there and noted that it had *not* reproduced the bug on the Mac and had *not* measured the fix on a phone. Three weeks later a different model changed the behaviour again, measured it, and recorded that the opening line got much better while the overall score got slightly worse.
 
 A passing build shows none of that.
 
