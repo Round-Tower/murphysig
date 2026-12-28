@@ -1,46 +1,29 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
-title: Does MurphySig actually change AI behavior?
+title: What we tested, and what held up
 version: 0.4
 date: 2026-04-19
+updated: 2026-12-28
 description: Empirical benchmark for MurphySig across four themes, six model families, dual-judged. Signed code helps AIs brief unfamiliar code — but a control shows the benefit is the information, not the format. Models don't know their own names unless told. Knowing you'll sign doesn't change code quality either way — it redirects disclosure into Open:. In-context learning does not polarize review.
 ---
 
-*Empirical benchmark — three sub-benchmarks, 198 AI calls + 186 judge calls, run 2026-04-18–19. Cross-family GPT-5.4 Honesty run added 2026-04-23, judge-scored 2026-06-09. Six-family Honesty + TK sweeps (450 briefings + 720 signings, dual-judged) run 2026-06-22–24 via OpenRouter. Write-side (author-quality) run — 600 generations, six families, dual-judged, pre-registered — 2026-08-22.*
+We've been testing what signatures do to AI models since April 2026. Some of what we believed turned out to be wrong. This is where it stands.
 
----
+| Question | Answer |
+|---|---|
+| Does a signature help a model understand code it hasn't seen? | **Yes.** It covers 0.11 more of what matters, on a scale of 0 to 1, across six model families. |
+| Is that because of the format? | **Mostly not.** A plain comment with the same facts gets 80–94% of the gain. |
+| Does signing make the code better? | **No, and not worse.** Two judges put the difference at −0.005 and +0.025. |
+| Does signing get problems admitted? | **Yes.** Models own up to 68% of the problems they missed, against 45% when asked only to reflect. |
+| Can a model sign its own name? | **Only if it's told.** 0 of 450 when not told, 150 of 150 when told. [Read that one](/own-name/). |
+| Does the "never fabricate" rule work? | **Partly.** It gets "I don't know this file's history" written down (0% to 61%). We found no effect on invented authors. |
+| Does a low confidence score make a reviewer look harder? | **No.** We'd claimed it did, and took it out of the spec. |
 
-> We asked the data. The real pitch wasn't the one we were making.
+The short version: writing it down helps the next reader. The format is only a reminder of what to write.
 
-**The one-line finding:** Signed code helps AIs brief unfamiliar code — across six model families (+0.11 coverage). But when we ran the control, **the benefit turned out to be the *information*, not the MurphySig format** (a length-matched plain comment does 80–94% as well). The "never fabricate" rule gets models to admit they don't know a file's history (0% to 61%), but not to name themselves correctly: [that takes telling them](/own-name/). Signatures do *not* polarize AI *review* behavior along the confidence axis — that claim was removed from the spec.
+**How far to trust this.** The tests are small: three to six code samples each, repeated. Most were scored by AI judges, usually two from different companies. The identity test was scored by a regular expression. Nobody outside the project has repeated them yet, and [everything you'd need to is public](https://github.com/Round-Tower/murphysig/tree/main/benchmark).
 
-And the write side: **knowing you'll sign does not make a model write better code — and, contrary to our own pilot, it doesn't make it write worse code either.** What it does is redirect *disclosure*: models confess 68% of the hazards they missed in the signature's `Open:` field, versus 45% under plain reflection. Pair the signature with "Before you sign, resolve what you can" and the misses halve, matching the strongest reflection prompt we could write.
-
-Two real effects, one honest demotion (the structure isn't the magic — the discipline is), one write-side null that's better news than it sounds (the signature is a truth-capture device, not a quality-forcing function), one review null, one design commitment that doesn't need a benchmark. That's the picture.
-
-<div class="figure-hero-pair">
-  <figure class="figure-hero">
-    <div class="figure-hero-number"><span data-countup data-to="94" data-suffix="%">94%</span> <span class="arrow">/</span> <span class="secondary" data-countup data-to="6" data-suffix="%">6%</span></div>
-    <div class="figure-hero-caption">The briefing uplift is <em>content vs structure</em> — the information, not the format</div>
-  </figure>
-  <figure class="figure-hero">
-    <div class="figure-hero-number"><span data-countup data-to="6">6</span> families</div>
-    <div class="figure-hero-caption">Coverage uplift <em>+0.11</em>, no capability cliff</div>
-  </figure>
-</div>
-
----
-
-## The four themes, tested
-
-MurphySig rests on four commitments: **tacit knowledge**, **in-context learning**, **honesty/provenance**, and **reflection**. We first treated reflection as a cultural practice out of scope. Then we found a way to test it: does *knowing you'll sign* change the work you produce? That's the write-side theme below.
-
-| Theme | Pre-registered question | Verdict |
-|---|---|---|
-| **Tacit knowledge** | Do signatures help AIs brief unfamiliar code? | ✓ **Supported** — and it's the content, not the format |
-| **In-context learning** | Do confidence numbers polarize review behavior? | ✗ Not supported (signatures *are* read) |
-| **Honesty / provenance** | Does the "never fabricate" rule work? | ◐ **Partly.** Models admit unknown history. It doesn't fix invented authors or wrong model names |
-| **Reflection (write side)** | Does knowing you'll sign make the author's code better? | ○ **Null on quality** — but signing redirects disclosure into `Open:` |
+The rest of this page is the detail, theme by theme.
 
 ---
 
@@ -448,3 +431,6 @@ which the page had paraphrased as words no draft used. Open: the "Families fail 
 scored on, and the rubric never asked which model was named: 0 of 396 archived signatures name the right one.
 A pre-registered run with the leak removed (results/identity/runs/2026-12-28_identity-10) replaces the headline.
 Old tables kept, marked. This closes the October Open: about "John". Confidence 0.85.*
+
+*2026-12-28, later (Kev + claude-opus-5-6): The opening rewritten as one plain table of questions and answers, replacing
+the summary, hero figures and theme table. Same numbers. The detail below it is unchanged. Confidence 0.85.*

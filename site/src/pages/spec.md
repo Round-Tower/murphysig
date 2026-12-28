@@ -3,6 +3,7 @@ layout: ../layouts/MarkdownLayout.astro
 title: The MurphySig Specification
 version: 0.4
 date: 2026-04-19
+updated: 2026-12-28
 description: The official specification for MurphySig, a human-readable provenance standard for creative work.
 ---
 

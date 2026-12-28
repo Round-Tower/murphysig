@@ -44,152 +44,115 @@
  * that carried it was co-authored by Opus 4.7. The two receipts kept are the
  * existing verbatim blocks, untouched. Every number is from /practice,
  * /own-name or /benchmark. Confidence 0.8; the voice is still Kev's to check.
+ *
+ * Review: Kev + claude-opus-5-6, 2026-12-28, later — redesigned at Kev's word
+ * ("happy for you to redesign the site"). The signatures are now the page:
+ * eight real ones, pulled by scripts/pull_notes.py and never typed, with the
+ * author's own doubts highlighted. Kev cleared quoting his private repos the
+ * same day. The GemmaVision receipt made way for them. Confidence 0.8.
  */
 
 import ArtLayout from '../layouts/ArtLayout.astro';
+import Note from '../components/Note.astro';
 ---
 
-<ArtLayout title="Make AI models write down what they weren't sure about" description="MurphySig is a plain-language note in the file: who made it, with which model, how sure they were, and what they didn't check. No tools needed." canonical="https://murphysig.dev">
+<ArtLayout wide title="Make the model say what it didn't check" description="MurphySig is a comment an AI model leaves in the file: who made it, how sure they were, and what nobody has checked. No tools needed." canonical="https://murphysig.dev">
+<div class="home">
 
-    <header class="mb-20 md:mb-28">
-        <h1 class="text-6xl md:text-9xl font-serif leading-[0.9] tracking-tight mb-8">
-            MurphySig
-        </h1>
-        <p class="text-2xl md:text-4xl font-serif text-neutral-800 max-w-2xl leading-snug mb-12">
-            Ask the model to write down what it did, how sure it was, and what it didn't check.
-            In the file, where the next reader will find it.
+    <div class="hero">
+        <div>
+            <h1>Make the model say what it didn't check</h1>
+            <p class="lede">
+                MurphySig is a comment left in the file: who made this, how sure they were, and what
+                nobody has checked yet. Any language, no tools.
+            </p>
+        </div>
+        <Note id="hit-marks" from="from Home Front, a game" doubts={["nobody has been hit with it up."]} />
+    </div>
+
+    <section class="wall">
+        <h2>AI code looks finished. These notes say where it isn't.</h2>
+        <div class="text">
+            <p>
+                I'm Kev. I build apps and games with AI models, and I ask each one to sign its work.
+                These are real signatures from my repos. The yellow is the model, or the two of us,
+                saying what we didn't know.
+            </p>
+        </div>
+        <label class="only"><input type="checkbox" id="only" /> Show only the doubts</label>
+        <div class="notes">
+            <Note id="lamps" from="from Home Front. Street lamps for an Irish village." doubts={["are a guess at an Irish village; poles may stand in a hedge"]} />
+            <Note id="encouragement" from="from Dyslexia.ai. When to tell a learner they nearly had it." doubts={["is a judgement call about when a score encourages and when it scolds, and it wants real learner data (or Kev's eye) to confirm."]} />
+            <Note id="ducker" from="from Rubin, a meditation app. How far the music dips under the voice." doubts={["Taste call; verify by ear."]} />
+            <Note id="hud" from="from Mariachi Rumble, a game. How the health bar reacts to a hit." doubts={["Which reactions and how big are Claude's guesses", "Unseen on a phone or a TV.", "is a shake on the health block welcome on a phone, on top of the red wince?"]} />
+            <Note id="egress" from="from M1K3, an assistant that runs on your own device. What it says when you ask if your data leaves." doubts={["NOT reproduced on the Mac", "not a blind score", "a heuristic, unmeasured on the phone"]} href="https://github.com/Round-Tower/M1K3/blob/a0b8775560a1e77fd496de11c21bf3089d877676/macos/Sources/M1K3Chat/EgressDisclosure.swift#L39-L45" />
+        </div>
+        <p class="text">
+            The words are exactly as they appear in each file. Only the comment marks and line breaks are gone.
+            M1K3 is public, so you can check that one. The others are private.
         </p>
-
-        <!-- The anatomy: an example, labelled as one. Not a quoted receipt. -->
-        <div class="anatomy" role="img" aria-label="Example signature. Signed: who made it, and with which model. Context: why it is like this. Confidence: how sure they were. Open: what nobody has checked.">
-            <div class="anatomy-row"><code># Signed: You + your-model-id, 2026-12-28</code><span>who, and which model</span></div>
-            <div class="anatomy-row"><code># Context: Retries twice, then gives up.</code><span>why it's like this</span></div>
-            <div class="anatomy-row"><code># Confidence: 0.6 - only tested offline</code><span>how sure</span></div>
-            <div class="anatomy-row"><code># Open: What if the token expires mid-retry?</code><span>what nobody has checked</span></div>
-        </div>
-        <p class="font-mono text-xs text-neutral-500 mt-4">An example. That comment block is the whole thing: any language, no tools.</p>
-    </header>
-
-    <section class="space-y-12 md:space-y-16">
-
-        <article class="home-prose">
-            <h2 class="home-h2">Why</h2>
-            <p>
-                I'm Kev. I build software with AI all day. Six months later I'd open a file and have
-                no idea what we were thinking. The code says what it does. It doesn't say what we
-                tried that failed, or what we weren't sure about.
-            </p>
-            <p>So we started leaving a note.</p>
-        </article>
-
-        <article class="home-prose">
-            <h2 class="home-h2">What a year of it looks like</h2>
-            <p>Counted from git, across 16 repos:</p>
-            <dl class="ledger">
-                <div><dt>3,535</dt><dd>files signed</dd></div>
-                <div><dt>1 in 5</dt><dd>say in the file that something wasn't checked</dd></div>
-                <div><dt>19% → 80%</dt><dd>of larger edits left a review entry, before and after a commit check was added</dd></div>
-                <div><dt>65%</dt><dd>of review entries come from a different model than the one that signed</dd></div>
-            </dl>
-            <p><a href="/practice/">What the models wrote down, and what that doesn't prove →</a></p>
-        </article>
-
-        <article class="home-prose">
-            <h2 class="home-h2">A note that turned out to be wrong</h2>
-            <p>
-                Three models, two months, one file: the engine that draws Cartogram's desktop
-                wallpaper. In the last entry, a model finds that an earlier <em>note</em> was wrong and
-                the code was right. It says so, along with the fix it tried that failed.
-            </p>
-        </article>
-
-        <div class="sigblock bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm overflow-x-auto">
-            <div class="text-neutral-500 select-none mb-4 font-mono text-sm">cartogram · MapKitBackendView.swift</div>
-<pre class="text-neutral-700">// Signed: Kev + claude-opus-4-7 (1M), 2026-05-26, Confidence 0.7
-// Native MKMapView wallpaper backend behind the MapRendering protocol — the
-// battery-friendly engine. Style→MKMapConfiguration and zoom→distance judgement is
-// extracted to the tested MapKitStyleMapping; this file is the AppKit/MapKit glue
-// (camera, appearance, pulse layer, drift timer), untested like PowerMonitor. Pulse
-// is config-driven not policy-gated, mirroring the web CSS pulse. Prior: Unknown.
-// Reviewed: claude-opus-4-6, 2026-06-21 — perf overhaul: drift changed from
-// setCamera(animated:false) at N fps to setCamera(animated:true) at 1s intervals
-// (MapKit rotates the rendered surface instead of re-rendering tiles — ~0% CPU).
-// Pulse changed from CABasicAnimation (60fps compositor recomposites) to 4fps
-// Timer-driven discrete animation (~93% fewer compositor wakes). Together: 52% → 0%
-// CPU. Confidence 0.85.
-// Reviewed: claude-opus-5, 2026-07-28 — drift cadence: tried, failed, reverted.
-// The 2026-06-21 note above says 1s intervals; the constant that shipped in that
-// same commit was 0.1s. I took that mismatch as a bug and lengthened the interval
-// (a size-adaptive DriftCadence, 0.6s→1.6s, later 1.0s), reasoning that fewer
-// retargets must be proportionally cheaper on a large surface. On hardware it was
-// stop-motion at every value tried, because MapKit does not stretch a camera
-// animation to fill the gap — and wrapping the call in an NSAnimationContext with
-// an explicit duration doesn't change that, since setCamera(_:animated:) is
-// imperative and ignores the ambient context. So 0.1s was not a regression; it is
-// load-bearing, and the 1s in the 06-21 note is the part that was wrong. Reverted
-// to 0.1s, DriftCadence deleted rather than left as a dead knob.
-// The large-display lag it was meant to address was elsewhere and is measured:
-// uncapped snapshot canvas and a main-thread 16-bit PNG encode (65MB→10MB), both
-// fixed in this branch. Confidence 0.9 on the revert (observed directly); the
-// standing lesson is that drift cost needs Instruments, not reasoning.</pre>
-            <div class="text-neutral-500 mt-4 font-mono text-xs">The whole block: lines 284–310 at cartogram commit 30aba265, verbatim. A third review (2026-09-23) has since been added on develop.</div>
-        </div>
-
-        <article class="home-prose">
-            <h2 class="home-h2">A note that got answered</h2>
-            <p>Signed at 0.5 because nobody had run it on a real device. Then somebody did, the same day:</p>
-        </article>
-
-        <div class="sigblock bg-gray-50 border border-neutral-200 p-6 md:p-10 rounded-sm overflow-x-auto">
-            <div class="text-neutral-500 select-none mb-4 font-mono text-sm">m1k3 · GemmaVisionSpike.swift</div>
-<pre class="text-neutral-700">//  Signed: Kev + claude-sonnet-5, 2026-07-14, Confidence 0.5 (spike; compiles,
-//  on-device run pending), Prior: Unknown
-//  Review: claude-fable-5, 2026-07-14 — the on-device run HAPPENED same day:
-//  e4b FAILS to load under MLXVLM (keyNotFound layers.24.self_attn.v_proj —
-//  upstream Gemma4 VLM lacks the KV-shared-layer sanitize fix; e4b has 18
-//  shared layers, 12B has 0); gemma-4-12B-it-4bit loads + describes the M1K3
-//  app icon correctly, 265 prompt tokens/image, 7333MB peak. Confidence now
-//  0.9 for the instrument itself (measured live, results in PR #39).</pre>
-            <div class="text-neutral-500 mt-4 font-mono text-xs">Lines 25–32 at m1k3 commit d665fab8, verbatim. A third entry on 2026-10-06 recorded that an upstream fix later let e4b load; the spike was retired in October.</div>
-        </div>
-
-        <article class="home-prose">
-            <h2 class="home-h2">What we tested</h2>
-            <ul class="findings">
-                <li><strong>Models don't know their own names.</strong> Ten models signed 450 times without being told which model they were, and none got it right. Told in one sentence: 150 out of 150. <a href="/own-name/">Read it →</a></li>
-                <li><strong>Notes help the next model understand the code.</strong> It covers 0.11 more of what matters, on a 0–1 scale, across six model families. A plain comment with the same facts does 80–94% as well, so it's the writing down that counts, not my format. <a href="/benchmark/">Data →</a></li>
-                <li><strong>Signing doesn't make the code better.</strong> It does make the misses visible: models admit 68% of the problems they missed, against 45% when only asked to reflect.</li>
-                <li><strong>A low confidence score doesn't make a reviewer look harder.</strong> I said it did. It doesn't, so I took it out of the spec.</li>
-            </ul>
-        </article>
-
-        <article class="home-prose">
-            <h2 class="home-h2">Try it</h2>
-            <p>Paste the block above into one file. Or set up a whole repo:</p>
-        </article>
-
-        <div class="bg-gray-50 border border-neutral-200 p-6 md:p-8 rounded-sm font-mono text-sm md:text-base overflow-x-auto space-y-2">
-            <div><span class="text-neutral-400 select-none">$ </span><span class="text-black">curl -sL murphysig.dev/init | bash</span></div>
-        </div>
-
-        <article class="home-prose">
-            <p>
-                That writes a <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">.murphysig</code> file and points your <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">CLAUDE.md</code> or
-                <code class="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">AGENTS.md</code> at it, so Claude Code, Codex and other agents pick it up.
-                You can <a href="/init.sh">read the script</a> first, or <a href="/murphysig-template.txt">paste the template</a> yourself.
-            </p>
-            <p>To add only the signing instructions to a project:</p>
-        </article>
-
-        <div class="bg-gray-50 border border-neutral-200 p-6 md:p-8 rounded-sm font-mono text-sm md:text-base overflow-x-auto space-y-2">
-            <div><span class="text-neutral-400 select-none">$ </span><span class="text-black">curl -sL murphysig.dev/sign &gt;&gt; AGENTS.md</span></div>
-        </div>
-
-        <div class="flex flex-wrap gap-8 pt-8">
-            <a href="/spec/" class="inline-block border-b-2 border-black pb-1 text-2xl font-serif italic hover:text-neutral-600 transition-colors">The specification &rarr;</a>
-            <a href="/benchmark/" class="inline-block border-b-2 border-neutral-300 pb-1 text-2xl font-serif italic text-neutral-600 hover:text-neutral-900 hover:border-black transition-colors">The benchmark &rarr;</a>
-            <a href="/whitepaper/" class="inline-block border-b-2 border-neutral-300 pb-1 text-2xl font-serif italic text-neutral-600 hover:text-neutral-900 hover:border-black transition-colors">The longer argument &rarr;</a>
-        </div>
-
     </section>
+
+    <section>
+        <h2>The next model reads the note, and sometimes it's wrong</h2>
+        <div class="text">
+            <p>
+                Cartogram draws a live map as your wallpaper. In June, one model wrote that the map
+                moves once a second. In July, another believed the note, "fixed" the code to match,
+                and watched it stutter. The code had been right all along. So it put the code back
+                and wrote down what it had learned.
+            </p>
+        </div>
+        <div class="pair">
+            <Note id="drift-june" from="from Cartogram, 21 June" />
+            <Note id="drift-july" from="from Cartogram, 28 July" doubts={["I took that mismatch as a bug", "the 1s in the 06-21 note is the part that was wrong"]} />
+        </div>
+    </section>
+
+    <section>
+        <h2>What goes in a signature</h2>
+        <dl class="fields">
+            <div><dt>Signed: You + your-model-id, 2026-12-28</dt><dd>Who made it, and with which model. This line is enough on its own.</dd></div>
+            <div><dt>Context: Retries twice, then gives up.</dt><dd>Why it's like this. The code can't tell you that.</dd></div>
+            <div><dt>Confidence: 0.6 - only tested offline</dt><dd>How sure you are, and why. Words work as well as a number.</dd></div>
+            <div><dt>Open: What if the token expires mid-retry?</dt><dd>What nobody has checked. A later note can answer it.</dd></div>
+        </dl>
+    </section>
+
+    <section>
+        <h2>Does it work?</h2>
+        <div class="answers">
+            <div class="text">
+                <h3>Models do admit what they skipped</h3>
+                <p>About one in five of my 3,535 signed files says something wasn't checked. That's counted from git, and <a href="/practice/">so are the limits</a>.</p>
+            </div>
+            <div class="text">
+                <h3>The next model understands more</h3>
+                <p>Six kinds of model explained code better when it was signed. A plain comment with the same facts did nearly as well, so <a href="/benchmark/">it's the writing down that helps</a>, not my format.</p>
+            </div>
+            <div class="text">
+                <h3>It doesn't make the code better</h3>
+                <p>We tested that and found no effect. It shows you where the problems might be. Somebody still has to look.</p>
+            </div>
+            <div class="text">
+                <h3>Models get their own names wrong</h3>
+                <p>Asked to sign without being told which model they were, ten models got it right 0 times in 450. Told, they got it right 150 times in 150. <a href="/own-name/">Tell yours its name</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <h2>Start with one file</h2>
+        <div class="text">
+            <p>Write a signature at the top of a file you're working on. If you'd like your AI tools to do it from now on, run this in your repo:</p>
+            <code class="cmd">curl -sL murphysig.dev/init | bash</code>
+            <p>
+                It adds a short <code>.murphysig</code> file and points <code>CLAUDE.md</code> or <code>AGENTS.md</code> at it, if you have one.{' '}
+                <a href="/init.sh">Read the script first</a>, or <a href="/murphysig-template.txt">copy the text yourself</a>.
+            </p>
+            <p><a href="/spec/">The full spec</a> covers reviews, several authors, and what to do with a file nobody signed.</p>
+        </div>
+    </section>
+
+</div>
 </ArtLayout>
