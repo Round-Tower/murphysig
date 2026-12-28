@@ -57,7 +57,7 @@ The CLI tool lives at `bin/sig` (bash script, run with `./bin/sig help`).
 
 ### Design language
 
-Typography-first, "printed manifesto" feel. Paper-tone background (`#fbfaf8`), ink-dark text (`#1a1a1a`). All design tokens are CSS custom properties in `global.css`.
+Typography-first, "printed manifesto" feel. Paper-tone background (`#fbfaf8`), ink-dark text (`#1a1a1a`). All design tokens are CSS custom properties in `global.css`. **This look stays:** a full redesign shipped and was undone on 2026-12-28 (#56, #57). Show Kev a preview before merging any visual change.
 
 ## MurphySig Convention (This Repo Practices What It Preaches)
 
