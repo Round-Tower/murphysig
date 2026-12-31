@@ -1,0 +1,15 @@
+# Signed: claude-fable-5-2 (via Claude Code; unattended run for Kev, not yet read by a human), 2026-12-31
+# Format: MurphySig v0.4 (https://murphysig.dev/spec)
+# Context: RFC 9116 contact file for murphysig.dev. Neither the site nor the
+# repo publishes a security email address, so Contact is GitHub's private
+# vulnerability reporting form for this repo (enabled when this was signed).
+# Confidence: 0.85 - four fields, each checked against the RFC and in the
+# build output.
+# Open: Should Contact be an email address rather than a form? And Expires has
+# to be moved forward before 2027-12-30, or the file starts telling researchers
+# it is stale. Nothing reminds anyone to do that yet.
+
+Contact: https://github.com/Round-Tower/murphysig/security/advisories/new
+Expires: 2027-12-30T23:59:59Z
+Preferred-Languages: en
+Canonical: https://murphysig.dev/.well-known/security.txt
