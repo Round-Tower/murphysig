@@ -5,11 +5,18 @@ name: Dependabot triage
 # actual merge only happens AFTER CI passes — see automerge-on-green.yml. This
 # avoids branch protection (which would block the registry bot's direct push).
 
+# `pull_request`, not `pull_request_target`: GitHub now refuses
+# `pull_request_target` on public repositories unless an Actions policy allows
+# it, and every run of this workflow ended in "Startup failure" from early
+# December 2026. Nothing here needed it: a Dependabot PR's branch lives in this
+# repository, and GitHub's own Dependabot examples label and merge from
+# `on: pull_request` with a `permissions:` block like the one below. A pull
+# request from a fork still gets a read-only token, and the job's `if` skips it.
+#
 # opened/synchronize/reopened only: label, edit and close events have nothing
-# to triage, and each would be another pull_request_target run with a write
-# token.
+# to triage.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 # Labelling and commenting on a PR need pull-requests: write, not issues: write.
@@ -20,7 +27,11 @@ permissions:
 jobs:
   triage:
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    # Both must hold: the PR is Dependabot's, and Dependabot made this push. A
+    # person pushing to a Dependabot branch is not triaged for auto-merge.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
     steps:
       - name: Fetch Dependabot metadata
         id: meta
