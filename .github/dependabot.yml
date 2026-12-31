@@ -2,12 +2,21 @@ version: 2
 updates:
   # Site toolchain (Astro/Vite/Tailwind). Major bumps (e.g. Astro 5->7) are
   # NOT auto-merged — they break builds and need a deliberate migration.
+  # Minor and patch arrive as one grouped PR a week; each major stays its own
+  # PR so the triage workflow still leaves it for manual review.
   - package-ecosystem: npm
     directory: /site
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
     labels: ["dependencies", "site"]
+    groups:
+      site-minor-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      site-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # Benchmark Python deps.
   - package-ecosystem: pip
@@ -16,10 +25,21 @@ updates:
       interval: weekly
     open-pull-requests-limit: 10
     labels: ["dependencies", "benchmark"]
+    groups:
+      benchmark-minor-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      benchmark-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
-  # The CI/automation workflows themselves.
+  # The CI/automation workflows themselves. One PR for all of them; a group
+  # that contains a major is typed as major, so it waits for manual review.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     labels: ["dependencies", "ci"]
+    groups:
+      actions:
+        patterns: ["*"]
